@@ -33,6 +33,8 @@ create table if not exists public.sos_incidents (
   accuracy_m double precision,
   message text not null default 'Emergency assistance requested from citizen app',
   status text not null default 'open' check (status in ('open','acknowledged','responding','resolved','cancelled')),
+  priority text not null default 'medium' check (priority in ('critical','high','medium','low')),
+  priority_source text not null default 'suggested' check (priority_source in ('suggested','responder')),
   notification_status jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now()
 );
@@ -58,6 +60,9 @@ create table if not exists public.responder_updates (
 
 create index if not exists idx_user_locations_session_time on public.user_locations(session_id, recorded_at desc);
 create index if not exists idx_emergency_contacts_session on public.emergency_contacts(session_id, is_active);
+alter table public.sos_incidents add column if not exists priority text not null default 'medium';
+alter table public.sos_incidents add column if not exists priority_source text not null default 'suggested';
+create index if not exists idx_sos_priority_created on public.sos_incidents(priority, created_at desc);
 create index if not exists idx_sos_created on public.sos_incidents(created_at desc);
 create index if not exists idx_sos_session on public.sos_incidents(session_id, created_at desc);
 create index if not exists idx_risk_created on public.risk_reports(created_at desc);
