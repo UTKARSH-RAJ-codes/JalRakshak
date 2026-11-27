@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071d2b">
-<title>Download JalRakshak | Stay Ready. Stay Safe.</title>
+<title>Download Rakshak | Stay Ready. Stay Safe.</title>
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icons/jalrakshak.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/rakshak.svg" type="image/svg+xml">
 <style>
 :root{color-scheme:dark;--bg:#071923;--panel:#102b39;--mint:#52e0c0;--cyan:#60c8ef;--text:#effcfb;--muted:#a5bdc7}
 *{box-sizing:border-box}
@@ -53,12 +53,12 @@ footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
 </head>
 <body>
 <div class="wrap">
-<nav><div class="brand"><div class="logo">JR</div><div>JalRakshak<small>PERSONAL DISASTER SAFETY</small></div></div><a class="navlink" href="/">← Back to dashboard</a></nav>
+<nav><div class="brand"><div class="logo">JR</div><div>Rakshak<small>PERSONAL DISASTER SAFETY</small></div></div><a class="navlink" href="/">← Back to dashboard</a></nav>
 <main>
 <section class="hero">
 <div class="eyebrow"><span class="pulse"></span> YOUR SAFETY COMPANION</div>
 <h1>Be ready.<br><span>Stay protected.</span></h1>
-<p class="lead">Get JalRakshak on your home screen for quicker access to safety tools, local risk information and emergency support.</p>
+<p class="lead">Get Rakshak on your home screen for quicker access to safety tools, local risk information and emergency support.</p>
 <div class="download-zone">
 <div class="download-wrap">
 <div class="float-tag">DOWNLOAD</div>
@@ -74,7 +74,7 @@ footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
 <section class="features" aria-label="App features">
 <article class="feature"><div class="feature-icon">🌍</div><h3>Stay informed</h3><p>Check local conditions, weather context and available disaster reports.</p></article>
 <article class="feature"><div class="feature-icon">🆘</div><h3>Reach for help</h3><p>Keep emergency tools and your trusted contacts easy to reach.</p></article>
-<article class="feature"><div class="feature-icon">📲</div><h3>Quick access</h3><p>Add JalRakshak to your home screen and open it like an app.</p></article>
+<article class="feature"><div class="feature-icon">📲</div><h3>Quick access</h3><p>Add Rakshak to your home screen and open it like an app.</p></article>
 </section>
 <section class="install">
 <h2>How to install</h2>
@@ -84,7 +84,7 @@ footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
 </div>
 </section>
 </main>
-<footer>JalRakshak · Stay aware. Stay prepared. In immediate danger in India, call 112.</footer>
+<footer>Rakshak · Stay aware. Stay prepared. In immediate danger in India, call 112.</footer>
 </div>
 <script>
 let installEvent=null;
@@ -96,7 +96,7 @@ button.addEventListener('click',async()=>{
   if(installEvent){
     installEvent.prompt();
     const choice=await installEvent.userChoice;
-    status.textContent=choice.outcome==='accepted'?'JalRakshak installation started.':'You can install JalRakshak any time from your browser menu.';
+    status.textContent=choice.outcome==='accepted'?'Rakshak installation started.':'You can install Rakshak any time from your browser menu.';
     installEvent=null;
   }else if(isIOS){
     status.textContent='On iPhone: tap Safari Share, then Add to Home Screen.';
@@ -104,7 +104,7 @@ button.addEventListener('click',async()=>{
     status.textContent='Open your browser menu and choose Install app or Add to Home screen. If unavailable, open this page in Chrome or Edge over HTTPS.';
   }
 });
-window.addEventListener('appinstalled',()=>{status.textContent='JalRakshak has been installed successfully.';});
+window.addEventListener('appinstalled',()=>{status.textContent='Rakshak has been installed successfully.';});
 if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
 </script>
 </body>
