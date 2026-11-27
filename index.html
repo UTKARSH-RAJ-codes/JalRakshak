@@ -185,14 +185,119 @@ body{background:radial-gradient(ellipse at 8% 0%,#e1f3ed 0,transparent 30%),radi
  .quick-nav a{font-size:11px}
 }
 
+
+/* Mission-control experience */
+:root{color-scheme:dark;--bg:#07131c;--card:#101f2b;--ink:#e8f1f5;--muted:#9aafbb;--line:#263a48;--shadow:0 18px 48px rgba(0,0,0,.22);--shadow-hover:0 20px 55px rgba(0,0,0,.3)}
+html,body{background:#07131c;color:var(--ink)}
+body{background:radial-gradient(ellipse at 14% -10%,#0d3c3d 0,transparent 35%),radial-gradient(ellipse at 100% 0%,#172d4b 0,transparent 30%),#07131c}
+.app{max-width:1440px}
+.top{position:sticky;top:0;z-index:700;padding:12px 16px;margin:0 -8px 10px;background:rgba(7,19,28,.88);border:1px solid #243b49;border-radius:0 0 18px 18px;backdrop-filter:blur(18px)}
+.brand small{color:#9ab0bb}
+.logo{background:linear-gradient(145deg,#087f73,#22c5a4);box-shadow:0 0 28px #0bbf9b35}
+.theme-toggle{background:#162a38;color:#dcebf1;border:1px solid #365060;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}
+.location{background:#123b3b;color:#8fe4d3;border-color:#1c625c}
+.quick-nav{background:rgba(13,29,40,.88);border-color:#263d4b;box-shadow:0 12px 30px #0003}
+.quick-nav a{color:#c0d0d8}
+.quick-nav a:nth-child(1){background:#123b36;color:#8de2cf}
+.quick-nav a:nth-child(2){background:#282344;color:#c7baff}
+.quick-nav a:nth-child(3){background:#152e4b;color:#a8ceff}
+.quick-nav a:nth-child(4){background:#123b36;color:#8de2cf}
+.quick-nav a:nth-child(5){background:#49232d;color:#ffb5c0}
+.quick-nav a:nth-child(6){background:#202e4c;color:#b9caff}
+.quick-nav a:nth-child(7){background:#45351c;color:#f6d18d}
+.hero{background:linear-gradient(118deg,#0c2635 0%,#075d60 52%,#087f73 100%);border:1px solid #236b69;box-shadow:0 20px 55px #001b263d}
+.hero p{color:#c5e7e1}
+.hero-actions button{background:#e8f8f4!important;color:#075e56!important;border-color:#bde6dc!important}
+.card,.section.card{background:linear-gradient(145deg,#122431,#0e1c27);border-color:#29404d;color:var(--ink);box-shadow:var(--shadow)}
+.section.card{border-top-width:3px}
+.head h2{color:#e8f2f5!important}
+.head .sub,.sub,.label{color:#9aafbb}
+.grid .stat{background:linear-gradient(145deg,#142b34,#10232e);border-color:#27554f;border-top-color:#19b99a}
+.grid .stat:nth-child(2){background:linear-gradient(145deg,#172b42,#102132);border-color:#2d4e70;border-top-color:#4b9df1}
+.grid .stat:nth-child(3){background:linear-gradient(145deg,#342d1d,#222318);border-color:#65512a;border-top-color:#e0a83d}
+.stat:after{opacity:.12}
+.stat .value{color:#f1f7f9}
+#earthquake{border-top-color:#9a82ed}
+#weather{border-top-color:#4b9df1}
+#map-section{border-top-color:#18b99a}
+#emergency{border-top-color:#ef6478}
+#assistant{border-top-color:#7797ed}
+#guide{border-top-color:#e0a83d}
+#weather .mini,.mini{background:#172b38;border-color:#2b4351;color:#adc0c9}
+.mini b{color:#f0f7fa}
+#earthquake .body,#weather .body,#map-section .body,#emergency .body{background:transparent}
+#map{border:1px solid #314957;box-shadow:0 12px 30px #0003}
+#assistant .chat{background:#0c1923;border-color:#2b4150}
+#assistant .chatlog{background:linear-gradient(145deg,#102330,#0c1923)}
+#assistant .ai{background:#1b2c38;border-color:#344c5b;color:#d9e7ed}
+#assistant .me{background:#123f3a;border-color:#21685c;color:#c5f2e6}
+#assistant .chatbar{background:#101f2b;border-color:#2a404d}
+#assistant .chatbar input{background:#0b1822;border-color:#38505e;color:#eef7fa}
+#assistant .quick-prompts button{background:#172d3b;border-color:#345364;color:#a8d9d0}
+#assistant #sendBtn{background:#087f73!important;color:white}
+#guide .guide-grid details{background:#182936;border-color:#354957}
+#guide .guide-grid summary{color:#e4c98d}
+#guide .guide-grid details p{color:#b5c5cd}
+#guide .guide-note{background:#342b1b;border-color:#68532c;color:#f0d8a5}
+#emergency .danger-note{background:#3a2028;border-color:#713744;color:#ffd1d8}
+#emergency input{background:#0b1822!important;color:#edf5f8;border-color:#3a515e!important}
+.contact{background:#172a36;border-color:#304754}
+.contact .name{color:#e6f0f4}
+a.call{background:#123b36;color:#9ce8d8;border-color:#28645a}
+button{background:#1b303d;color:#e2edf2;border:1px solid #314a58}
+button:hover{background:#254252}
+.admin{background:#132733;color:#bdd0d9;border-color:#314957}
+.toast{background:#e8f1f5;color:#102b38}
+#map .leaflet-control-attribution{background:#0d1c26d9;color:#b7c8d0}
+#map .leaflet-control-attribution a{color:#82cfc0}
+#map .leaflet-bar a{background:#122532;color:#e4eff4;border-color:#344b59}
+@media(max-width:700px){.top{margin:0 -4px 8px;padding:10px 8px}.theme-toggle{padding:8px 10px;font-size:11px}.quick-nav{background:rgba(13,29,40,.94)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* Explicit light theme overrides */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f8fa;--card:#fff;--ink:#132d3a;--muted:#627987;--line:#dce7e9;--shadow:0 10px 28px rgba(24,48,70,.08)}
+html[data-theme="light"],html[data-theme="light"] body{background:#f4f8fa;color:#132d3a}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 8% 0%,#e1f3ed 0,transparent 30%),radial-gradient(ellipse at 95% 12%,#e8f0ff 0,transparent 27%),#f5f8fa}
+html[data-theme="light"] .top{background:rgba(255,255,255,.9);border-color:#dce9e8}
+html[data-theme="light"] .brand small{color:#6a808b}
+html[data-theme="light"] .theme-toggle{background:#f1f6f7;color:#244552;border-color:#d6e4e7}
+html[data-theme="light"] .quick-nav{background:rgba(255,255,255,.92);border-color:#dce9e8}
+html[data-theme="light"] .quick-nav a{color:#46636c}
+html[data-theme="light"] .card,html[data-theme="light"] .section.card{background:#fff;color:#122b3a;border-color:#e0e9eb}
+html[data-theme="light"] .head h2{color:#173b48!important}
+html[data-theme="light"] .head .sub,html[data-theme="light"] .sub,html[data-theme="light"] .label{color:#718590}
+html[data-theme="light"] .grid .stat{background:linear-gradient(145deg,#fff,#f4fbf8);border-color:#d9e9e4;border-top-color:#087f73}
+html[data-theme="light"] .grid .stat:nth-child(2){background:linear-gradient(145deg,#fff,#f4f8ff);border-top-color:#3478c8}
+html[data-theme="light"] .grid .stat:nth-child(3){background:linear-gradient(145deg,#fff,#fffbf1);border-top-color:#b77912}
+html[data-theme="light"] .stat .value,html[data-theme="light"] .mini b,html[data-theme="light"] .contact .name{color:#173544}
+html[data-theme="light"] .mini{background:#f6f9fa;border-color:#e5edef;color:#637985}
+html[data-theme="light"] #assistant .chat{background:#fbfdfd;border-color:#e4eded}
+html[data-theme="light"] #assistant .chatlog{background:linear-gradient(145deg,#f3f6ff,#fbfcff)}
+html[data-theme="light"] #assistant .ai{background:#eef3f5;color:#294351;border-color:#e3ebed}
+html[data-theme="light"] #assistant .me{background:#e8edff;color:#263d78;border-color:#dce5ff}
+html[data-theme="light"] #assistant .chatbar{background:#fff;border-color:#e4edef}
+html[data-theme="light"] #assistant .chatbar input{background:#fff;color:#132d3a;border-color:#d7e3e6}
+html[data-theme="light"] #assistant .quick-prompts button{background:#edf1ff;color:#465fa6;border-color:#dfe6ff}
+html[data-theme="light"] #guide .guide-grid details{background:#fffaf0;border-color:#f0e4c9}
+html[data-theme="light"] #guide .guide-grid summary{color:#785716}
+html[data-theme="light"] #guide .guide-grid details p{color:#607781}
+html[data-theme="light"] #guide .guide-note{background:#fff6e6;border-color:#f1dfb7;color:#76551d}
+html[data-theme="light"] #emergency input{background:#fff!important;color:#173544;border-color:#dce7e9!important}
+html[data-theme="light"] .contact{background:#f8fbfb;border-color:#e4edef}
+html[data-theme="light"] a.call{background:#e4f4ef;color:#087365;border-color:#d0eae2}
+html[data-theme="light"] button{background:#edf3f7;color:#102033;border-color:transparent}
+html[data-theme="light"] .admin{background:#fff;color:#42636d;border-color:#dce9e8}
+html[data-theme="light"] #map .leaflet-control-attribution{background:#ffffffd9;color:#456}
+html[data-theme="light"] #map .leaflet-control-attribution a{color:#087f73}
+html[data-theme="light"] #map .leaflet-bar a{background:#fff;color:#333;border-color:#ccc}
+
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="logo" aria-label="Rakshak">R</div><div><b>Rakshak</b><small>Personal disaster safety assistant</small></div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button id="installBtn" type="button" hidden style="background:#087f73;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800">＋ Install app</button><button id="locBtn" class="location">📍 Use my location</button></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-label="Rakshak">R</div><div><b>Rakshak</b><small>Personal disaster safety assistant</small></div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button id="themeToggle" type="button" class="theme-toggle" aria-label="Switch to light theme" title="Switch theme">☀️ Light</button><button id="installBtn" type="button" hidden style="background:#087f73;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800">＋ Install app</button><button id="locBtn" class="location">📍 Use my location</button></div></header>
 <nav class="quick-nav" aria-label="Quick navigation"><a href="#overview">⌂ Overview</a><a href="#earthquake">〰 Earthquake</a><a href="#weather">☁ Weather</a><a href="#map-section">⌖ Map</a><a href="#emergency">✚ Emergency</a><a href="#assistant">✦ AI Assistant</a><a href="#guide">ⓘ Safety guide</a></nav>
 <section class="hero" id="overview"><h1>Know your situation. Get help fast.</h1><p id="locationText">Share your location to see local weather, risk and nearby help.</p><div class="hero-actions"><button onclick="getLocation()">📍 Live location</button><button onclick="askAssistant('What should I know about my area right now?')">🤖 Ask Rakshak</button><button onclick="speak(lastAnswer)">🔊 Voice guide</button></div></section>
 <section class="grid"><div class="card stat"><div class="label">Your risk</div><div class="value" id="risk">—</div><div class="sub" id="riskWhy">Location needed</div></div><div class="card stat"><div class="label">Weather</div><div class="value" id="temp">—</div><div class="sub" id="weatherSub">Waiting for location</div></div><div class="card stat"><div class="label">GPS accuracy</div><div class="value" id="accuracy">—</div><div class="sub">Only shared after permission</div></div></section>
-<section class="section card" id="earthquake"><div class="head"><h2>🌍 Earthquake Watch & Alerts</h2><a href="/earthquake.html" style="color:#087f73;font-weight:800;text-decoration:none">Open Earthquake Watch →</a></div><div class="body"><p class="sub">Check recent earthquake reports near your last shared location. Enable browser notifications on the Earthquake Watch page for alerts while it is open. Reports are observational, not predictions or guaranteed early warnings.</p><a href="/earthquake.html" style="display:inline-block;background:#087f73;color:white;padding:11px 14px;border-radius:11px;text-decoration:none;font-weight:800">Open Earthquake Watch</a></div></section>
+<section class="section card" id="map-section"><div class="head"><h2>Live map</h2><button onclick="centerMap()">Center</button></div><div class="body"><div id="map" class="map"></div></div></section><section class="section card" id="earthquake"><div class="head"><h2>🌍 Earthquake Watch & Alerts</h2><a href="/earthquake.html" style="color:#087f73;font-weight:800;text-decoration:none">Open Earthquake Watch →</a></div><div class="body"><p class="sub">Check recent earthquake reports near your last shared location. Enable browser notifications on the Earthquake Watch page for alerts while it is open. Reports are observational, not predictions or guaranteed early warnings.</p><a href="/earthquake.html" style="display:inline-block;background:#087f73;color:white;padding:11px 14px;border-radius:11px;text-decoration:none;font-weight:800">Open Earthquake Watch</a></div></section>
 <section class="section card" id="weather"><div class="head"><h2>Live weather</h2><span class="sub" id="weatherTime">—</span></div><div class="body"><div class="weather-grid"><div class="mini">🌡️ Temperature<b id="wTemp">—</b></div><div class="mini">🌧️ Rain<b id="wRain">—</b></div><div class="mini">💧 Humidity<b id="wHum">—</b></div><div class="mini">💨 Wind<b id="wWind">—</b></div></div></div></section>
-<section class="section card" id="map-section"><div class="head"><h2>Live map</h2><button onclick="centerMap()">Center</button></div><div class="body"><div id="map" class="map"></div></div></section>
+
 <section class="section card" id="emergency"><div class="head"><h2>Emergency help</h2><span class="sub">One tap</span></div><div class="body"><button class="sos" id="sosBtn">🚨 SEND SOS & SHARE MY LOCATION</button><div id="connectivityStatus" class="sub" role="status" style="margin-top:10px"></div><div id="pendingSosPanel" hidden style="margin-top:10px;padding:12px;border:1px solid #f0c36d;background:#fff8e8;border-radius:12px"><b>Pending SOS saved on this device</b><p class="sub" style="margin:6px 0 10px">It has not been sent to the server. When you have internet, you can manually retry. If anyone is in immediate danger in India, call 112 now.</p><button id="retryPendingSos" type="button" style="background:#087f73;color:#fff;font-weight:800">Retry sending SOS</button> <button id="discardPendingSos" type="button">Discard saved request</button></div><p class="sub">Your GPS position is saved as an incident. SMS/email notifications are attempted only when the deployment providers are configured; provider acceptance does not confirm that a person received or acted on the alert.</p><div id="contacts" class="contacts"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><input id="contactName" aria-label="Contact name" placeholder="Trusted contact name" style="min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px"><input id="contactNumber" aria-label="Contact phone number" placeholder="Phone, e.g. +919876543210" style="min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px"><input id="contactEmail" type="email" aria-label="Contact email" placeholder="Email address (optional)" style="grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px"><label style="grid-column:1/-1;display:flex;gap:9px;align-items:flex-start;font-size:13px;color:var(--muted)"><input id="earthquakeEmailOptIn" type="checkbox" style="margin-top:2px"><span>I confirm this person has agreed to receive earthquake warning emails at the address above.</span></label><button id="addContactBtn" style="grid-column:1/-1;background:#e8f6f3;color:#086e64;font-weight:800">＋ Save trusted contact</button></div><p class="sub">A phone number is required for the existing SOS contact feature. Email is optional. Earthquake emails are sent only when the contact has explicitly agreed and the email service is configured.</p></div></section>
 <section class="section card" id="assistant"><div class="head"><h2>Ask for help</h2><button id="micBtn">🎙️ Voice</button></div><div class="chat"><div class="quick-prompts"><button type="button" onclick="askAssistant('What should I do during an earthquake?')">Earthquake safety</button><button type="button" onclick="askAssistant('What should I do if floodwater is rising?')">Flood safety</button><button type="button" onclick="askAssistant('What should I do if I see signs of a landslide?')">Landslide safety</button><button type="button" onclick="askAssistant('मुझे आपदा के समय क्या करना चाहिए?')">हिंदी में मदद</button></div><div id="chatlog" class="chatlog"><div class="msg ai">Hi. I can help with your current risk, weather, what to do in a flood or landslide, emergency contacts, and your location.</div></div><div class="chatbar"><input id="chatInput" placeholder="Ask: What should I do if water is rising?"/><button id="sendBtn" style="background:var(--brand);color:#fff">Send</button></div></div></section>
 <section class="section card" id="guide"><div class="head"><h2>📘 Rakshak safety guide</h2><span class="sub">Understand the information on this page</span></div><div class="body"><div class="guide-grid">
@@ -213,7 +318,7 @@ body{background:radial-gradient(ellipse at 8% 0%,#e1f3ed 0,transparent 30%),radi
 </div><div id="toast" class="toast"></div><div id="modal" class="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;gap:10px"><h2 style="margin-top:0">SOS confirmation</h2><button onclick="closeModal()">Close</button></div><div id="modalBody"></div></div></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 const $=id=>document.getElementById(id);let pos=null,lastAnswer='',chatHistory=[];const sessionId=localStorage.jr_session||(localStorage.jr_session=crypto.randomUUID?crypto.randomUUID():'jr-'+Date.now()+'-'+Math.random());
-const map=L.map('map').setView([30.3165,78.0322],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);let marker=null;
+const map=L.map('map').setView([30.3165,78.0322],9);let baseLayer=null;function setBasemap(theme){if(baseLayer)map.removeLayer(baseLayer);const dark=theme!=='light';baseLayer=L.tileLayer(dark?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png':'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:dark?'© OpenStreetMap © CARTO':'© OpenStreetMap contributors',subdomains:dark?'abcd':'abc',maxZoom:19});baseLayer.addTo(map)}let marker=null;
 async function api(path,opt={}){const r=await fetch('/api'+path,opt);const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');return d}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3500)}
 function getLocation(){if(!navigator.geolocation)return toast('GPS is not available in this browser.');$('locationText').textContent='Requesting your location…';navigator.geolocation.getCurrentPosition(async p=>{pos=[p.coords.latitude,p.coords.longitude];$('accuracy').textContent='±'+Math.round(p.coords.accuracy)+' m';map.setView(pos,15);if(marker)marker.remove();marker=L.marker(pos).addTo(map).bindPopup('Your shared location').openPopup();$('locationText').textContent='Live location shared for this session.';try{const d=await api('/user/location',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,lat:pos[0],lon:pos[1],accuracy_m:p.coords.accuracy})});toast('Location saved to the Rakshak database.');}catch(e){toast('Location saved locally but server storage failed.')}loadLocal();},e=>{toast('Location permission was not granted: '+e.message)}, {enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
@@ -268,6 +373,7 @@ window.addEventListener('appinstalled',()=>{
   installButton.hidden=true;
   toast('Rakshak installed successfully.');
 });
+const themeButton=$('themeToggle');function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('rakshak_theme',theme);const light=theme==='light';themeButton.textContent=light?'🌙 Dark':'☀️ Light';themeButton.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');setBasemap(theme);setTimeout(()=>map.invalidateSize(),80)}const savedTheme=localStorage.getItem('rakshak_theme')||'dark';applyTheme(savedTheme);themeButton.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 if('serviceWorker' in navigator && location.protocol==='https:'){
   navigator.serviceWorker.register('/sw.js').catch(error=>console.error('Service worker registration failed',error));
 }
