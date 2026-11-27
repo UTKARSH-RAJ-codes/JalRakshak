@@ -4,8 +4,73 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--bg:#f4f8fb;--card:#fff;--ink:#102033;--muted:#60758b;--line:#dbe5ed;--brand:#087f73;--brand2:#0b9c8d;--danger:#d92d45;--warn:#d28a00;--ok:#198754;--shadow:0 10px 28px rgba(24,48,70,.08)}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,textarea{font:inherit}button{border:0;border-radius:12px;padding:12px 14px;background:#edf3f7;color:var(--ink);cursor:pointer}button:active{transform:translateY(1px)}.app{max-width:980px;margin:auto;padding:16px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;gap:10px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--brand),#35b6c7);color:#fff;display:grid;place-items:center;font-weight:900}.brand small{display:block;color:var(--muted);margin-top:2px}.location{background:#e8f6f3;color:#066c62;border-radius:999px;padding:9px 12px;font-size:13px}.hero{margin-top:18px;padding:20px;border-radius:22px;background:linear-gradient(135deg,#083f49,#087f73);color:#fff;box-shadow:var(--shadow)}.hero h1{font-size:26px;margin:0 0 7px}.hero p{margin:0;color:#d9f4f0}.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.hero-actions button{background:#fff;color:#075b55;font-weight:750}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:16px}.label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.value{font-size:25px;font-weight:850;margin-top:7px}.sub{font-size:12px;color:var(--muted);margin-top:4px}.risk-low{color:var(--ok)}.risk-watch{color:#a36b00}.risk-high,.risk-critical{color:var(--danger)}.section{margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 0}.head h2{font-size:17px;margin:0}.body{padding:16px}.map{height:330px;border-radius:15px;overflow:hidden}.weather-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mini{padding:12px;background:#f6f9fb;border:1px solid var(--line);border-radius:13px}.mini b{display:block;font-size:18px;margin-top:5px}.chat{display:flex;flex-direction:column;height:450px}.chatlog{flex:1;overflow:auto;padding:12px}.msg{max-width:88%;padding:11px 13px;border-radius:15px;margin:7px 0;white-space:pre-wrap;line-height:1.45}.me{margin-left:auto;background:#dff5f0}.ai{background:#f0f4f7}.chatbar{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px}.quick-prompts{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 0}.quick-prompts button{font-size:12px;padding:8px 10px;background:#e8f6f3;color:#086e64;border-radius:999px}.chatbar input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;outline:none}.sos{width:100%;background:var(--danger);color:#fff;font-weight:900;font-size:18px;padding:16px;border-radius:16px;box-shadow:0 10px 20px rgba(217,45,69,.2)}.contacts{display:grid;gap:9px}.contact{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#f8fafb;border:1px solid var(--line);border-radius:13px}.contact .name{font-weight:750}.contact small{display:block;color:var(--muted)}a.call{text-decoration:none;background:#e8f6f3;color:#086e64;padding:9px 11px;border-radius:10px;font-weight:800}.modal{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;justify-content:center;z-index:999}.modal.show{display:flex}.sheet{background:#fff;width:min(700px,100%);border-radius:22px 22px 0 0;padding:20px;max-height:80vh;overflow:auto}.danger-note{background:#fff3f4;border:1px solid #ffd0d6;padding:12px;border-radius:12px;color:#8f2030}.admin{font-size:12px;color:var(--muted);text-decoration:none}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#102033;color:#fff;padding:11px 15px;border-radius:12px;display:none;z-index:2000}.toast.show{display:block}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.weather-grid{grid-template-columns:1fr 1fr}.hero h1{font-size:22px}.app{padding:12px 12px 28px}}@media(max-width:460px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.location{font-size:11px}.weather-grid{grid-template-columns:1fr 1fr}}
+
+/* Rakshak visual system refresh */
+:root{
+ --bg:#f3f7f8;--card:#ffffff;--ink:#122b3a;--muted:#627987;--line:#dce7e9;
+ --brand:#087f73;--brand2:#0b9c8d;--danger:#cf344b;--warn:#a96d08;--ok:#16845d;
+ --shadow:0 8px 24px rgba(19,52,65,.055);--shadow-hover:0 14px 34px rgba(19,52,65,.10)
+}
+body{background:linear-gradient(180deg,#edf5f4 0,#f5f8fa 310px,#f4f7f9 100%);color:var(--ink);font-size:15px;line-height:1.55;letter-spacing:.005em}
+.app{max-width:1160px;padding:22px 24px 48px}
+.top{padding:2px 2px 14px;border-bottom:1px solid #dce7e9}
+.brand{gap:12px;letter-spacing:-.02em}.brand b{font-size:18px;font-weight:850;letter-spacing:-.035em}
+.brand small{font-size:11px;letter-spacing:.045em;font-weight:650;color:#6a808b}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#0a776d,#16a895);box-shadow:0 7px 18px #087f7330;font-size:0}
+.logo:before{content:"R";font-size:21px;font-weight:900;letter-spacing:-.06em}
+button{border-radius:12px;font-weight:650;transition:background .18s ease,box-shadow .18s ease,transform .18s ease}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #35bda766;outline-offset:2px}
+button:hover{box-shadow:0 5px 14px #173f4d14}
+.location{background:#e3f3ef;color:#086b60;border:1px solid #cce8e1;font-weight:750}
+.hero{margin-top:24px;padding:30px 32px;border-radius:24px;background:linear-gradient(118deg,#103d49 0%,#087f73 58%,#119b89 100%);box-shadow:0 16px 34px rgba(5,83,78,.16);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;right:-90px;top:-145px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;pointer-events:none}
+.hero h1{font-size:clamp(25px,3vw,34px);line-height:1.18;letter-spacing:-.045em;font-weight:850;margin:0 0 10px;max-width:760px}
+.hero p{font-size:14px;line-height:1.65;color:#d9f0ec;max-width:720px}
+.hero-actions{gap:10px;margin-top:20px}.hero-actions button{padding:11px 15px;border:1px solid #ffffff55;border-radius:12px;box-shadow:0 3px 10px #001d201c;font-size:13px}
+.hero-actions button:hover{background:#e7fbf5;transform:translateY(-1px)}
+.grid{gap:16px;margin-top:18px}
+.card{border:1px solid #e0e9eb;border-radius:19px;box-shadow:var(--shadow);transition:box-shadow .2s ease,border-color .2s ease}
+.card:hover{box-shadow:var(--shadow-hover);border-color:#cbdcde}
+.stat{padding:19px 20px;min-height:112px}
+.label{font-size:11px;font-weight:800;letter-spacing:.09em;color:#708590}
+.value{font-size:clamp(25px,3vw,30px);line-height:1.15;letter-spacing:-.04em;font-weight:850;margin-top:9px}
+.sub{font-size:12px;line-height:1.55;color:#718590}
+.section{margin-top:18px}
+.head{padding:19px 21px 0;gap:12px}
+.head h2{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.body{padding:18px 21px 21px}
+.map{height:clamp(260px,34vw,390px);border-radius:15px;border:1px solid #dce7e9}
+.weather-grid{gap:11px}
+.mini{padding:14px;background:#f6f9fa;border:1px solid #e5edef;border-radius:14px;color:#637985;font-size:12px;font-weight:650}
+.mini b{font-size:20px;color:#173544;letter-spacing:-.03em}
+.sos{min-height:58px;border-radius:14px;background:linear-gradient(100deg,#c92f49,#e14a58);box-shadow:0 9px 20px rgba(207,52,75,.17);letter-spacing:.015em}
+.sos:hover{background:linear-gradient(100deg,#b92740,#d83c50);box-shadow:0 12px 24px rgba(207,52,75,.23)}
+.contacts{gap:10px;margin-top:14px}
+.contact{padding:13px 14px;background:#f8fbfb;border:1px solid #e4edef;border-radius:14px;gap:12px}
+.contact .name{font-size:13px;font-weight:800;color:#183747}
+a.call{background:#e4f4ef;color:#087365;border:1px solid #d0eae2}
+a.call:hover{background:#d7eee7}
+.chat{height:460px}
+.chatlog{padding:15px;background:linear-gradient(180deg,#fbfdfd,#f7fafb)}
+.msg{max-width:min(82%,680px);padding:12px 15px;border-radius:16px;font-size:13px;line-height:1.6}
+.me{background:#dff3ed;color:#124d46;border:1px solid #cce9df}
+.ai{background:#fff;border:1px solid #e3ebed;color:#294351}
+.quick-prompts{gap:8px;padding:12px 14px 2px}
+.quick-prompts button{background:#e9f5f2;border:1px solid #d5ebe4;color:#087365;font-weight:700}
+.quick-prompts button:hover{background:#d9eee7}
+.chatbar{padding:13px 14px;border-top:1px solid #e4edef;background:#fff}
+.chatbar input{border:1px solid #d7e3e6;background:#fbfdfd;padding:13px 14px}
+.chatbar input:focus{border-color:#48aa9d;box-shadow:0 0 0 3px #48aa9d20}
+#sendBtn{min-width:78px;font-weight:800}
+.install,.feature{box-shadow:var(--shadow)}
+.admin{font-weight:700;color:#607b87}
+.toast{box-shadow:0 10px 28px #10203333;font-size:13px}
+@media(min-width:900px){.hero{padding:34px 38px}.section.card .body{padding:20px 22px 23px}}
+@media(max-width:700px){.app{padding:14px 14px 34px}.top{padding-bottom:12px}.hero{padding:24px 21px;margin-top:17px;border-radius:20px}.hero h1{font-size:25px}.grid{gap:11px}.stat{padding:15px;min-height:105px}.section{margin-top:14px}.head{padding:16px 16px 0}.body{padding:15px 16px 17px}.map{height:290px}.chat{height:440px}}
+@media(max-width:460px){.app{padding:11px 11px 28px}.brand small{font-size:10px}.logo{width:41px;height:41px}.location{padding:8px 9px}.hero-actions button{font-size:12px;padding:10px 11px}.grid{grid-template-columns:1fr 1fr}.value{font-size:25px}.weather-grid{gap:8px}.mini{padding:11px}.head h2{font-size:15px}.sos{font-size:15px;padding:15px 10px}.msg{max-width:90%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="logo">JR</div><div><b>Rakshak</b><small>Personal disaster safety assistant</small></div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button id="installBtn" type="button" hidden style="background:#087f73;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800">＋ Install app</button><button id="locBtn" class="location">📍 Use my location</button></div></header>
+<header class="top"><div class="brand"><div class="logo" aria-label="Rakshak">R</div><div><b>Rakshak</b><small>Personal disaster safety assistant</small></div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button id="installBtn" type="button" hidden style="background:#087f73;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800">＋ Install app</button><button id="locBtn" class="location">📍 Use my location</button></div></header>
 <section class="hero"><h1>Know your situation. Get help fast.</h1><p id="locationText">Share your location to see local weather, risk and nearby help.</p><div class="hero-actions"><button onclick="getLocation()">📍 Live location</button><button onclick="askAssistant('What should I know about my area right now?')">🤖 Ask Rakshak</button><button onclick="speak(lastAnswer)">🔊 Voice guide</button></div></section>
 <section class="grid"><div class="card stat"><div class="label">Your risk</div><div class="value" id="risk">—</div><div class="sub" id="riskWhy">Location needed</div></div><div class="card stat"><div class="label">Weather</div><div class="value" id="temp">—</div><div class="sub" id="weatherSub">Waiting for location</div></div><div class="card stat"><div class="label">GPS accuracy</div><div class="value" id="accuracy">—</div><div class="sub">Only shared after permission</div></div></section>
 <section class="section card"><div class="head"><h2>🌍 Earthquake Watch & Alerts</h2><a href="/earthquake.html" style="color:#087f73;font-weight:800;text-decoration:none">Open Earthquake Watch →</a></div><div class="body"><p class="sub">Check recent earthquake reports near your last shared location. Enable browser notifications on the Earthquake Watch page for alerts while it is open. Reports are observational, not predictions or guaranteed early warnings.</p><a href="/earthquake.html" style="display:inline-block;background:#087f73;color:white;padding:11px 14px;border-radius:11px;text-decoration:none;font-weight:800">Open Earthquake Watch</a></div></section>
