@@ -1,5 +1,5 @@
-const CACHE = 'jalrakshak-pwa-v2';
-const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/offline.html', '/icons/jalrakshak.svg'];
+const CACHE = 'rakshak-pwa-v3';
+const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/offline.html', '/icons/rakshak.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -12,7 +12,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith('jalrakshak-') && key !== CACHE).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => (key.startsWith('rakshak-') || key.startsWith('jalrakshak-')) && key !== CACHE).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
