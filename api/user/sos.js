@@ -1,6 +1,13 @@
 import { db } from '../../lib/db.js';
 import { cleanText, getStaticContacts, methodNotAllowed, readBody, send, validCoordinates, validSessionId } from '../../lib/http.js';
 
+function suggestPriority(message) {
+  const text = String(message || '').toLowerCase();
+  if (/not breathing|unconscious|severe bleeding|life.?threatening|trapped|building collapse|collapsed building|fire spreading/.test(text)) return 'critical';
+  if (/injur|bleeding|accident|flood|fire|earthquake|stuck|missing|medical|evacuat/.test(text)) return 'high';
+  return 'medium';
+}
+
 function htmlEscape(s) {
   return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -58,7 +65,9 @@ export default async function handler(req, res) {
       longitude: Number(body.lon),
       accuracy_m: Number.isFinite(Number(body.accuracy_m)) ? Number(body.accuracy_m) : null,
       message: cleanText(body.message || 'Emergency assistance requested from citizen app', 1000),
-      status: 'open'
+      status: 'open',
+      priority: suggestPriority(body.message || 'Emergency assistance requested from citizen app'),
+      priority_source: 'suggested'
     }).select('id, session_id, latitude, longitude, message, status, created_at').single();
     if (error) throw error;
 
