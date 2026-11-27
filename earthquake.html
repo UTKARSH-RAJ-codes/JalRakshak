@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JalRakshak | Earthquake Watch Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#142536;font:16px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:#087f73}.back{color:#087f73;text-decoration:none;font-weight:700}.hero{margin-top:22px;padding:24px;border-radius:20px;background:linear-gradient(135deg,#102f43,#087f73);color:white}.hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#d9f2ee}.pill{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:99px;background:#fff2ce;color:#795400;font-size:12px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.card{background:white;border:1px solid #dce6ec;border-radius:16px;padding:17px}.label{font-size:12px;color:#60758b;text-transform:uppercase;letter-spacing:.05em}.value{font-size:25px;font-weight:850;margin-top:7px}.alert{display:none;padding:18px;border:2px solid #d92d45;background:#fff0f1;border-radius:16px;margin:14px 0}.alert.show{display:block}.alert h2{color:#b42336;margin:0 0 8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer;background:#087f73;color:white}.secondary{background:#e5f2f0;color:#086e64}.steps{line-height:1.65}.foot{font-size:12px;color:#60758b;margin-top:18px}@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero h1{font-size:23px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">🌍 JalRakshak · Earthquake Watch</div><a class="back" href="/">← Main app</a></header>
+<section class="hero"><h1>Earthquake detection & warning</h1><p>Monitor seismic event information and understand the protective actions to take.</p><span class="pill">JUDGE DEMO · SIMULATED EVENT</span></section>
+<section class="grid"><div class="card"><div class="label">Magnitude</div><div class="value" id="mag">No event</div></div><div class="card"><div class="label">Epicentre</div><div class="value" id="place" style="font-size:19px">Monitoring demo</div></div><div class="card"><div class="label">Depth</div><div class="value" id="depth">—</div></div></section>
+<section class="alert" id="alert" role="alert"><h2>⚠️ EARTHQUAKE ALERT · DEMO</h2><p id="alertText">A simulated earthquake event has been triggered.</p><b>This is a demonstration, not a verified live warning.</b></section>
+<section class="card"><h2 style="margin-top:0">Seismic event simulator</h2><p>Trigger a sample event to demonstrate how JalRakshak could present earthquake information and safety guidance. No emergency calls or notifications are sent.</p><div class="actions"><button id="trigger">▶ Trigger earthquake demo</button><button class="secondary" id="reset">Reset demo</button></div></section>
+<section class="card" style="margin-top:14px"><h2 style="margin-top:0">If shaking starts: Drop, Cover, Hold On</h2><ol class="steps"><li><b>Drop</b> to your hands and knees.</li><li><b>Cover</b> your head and neck under sturdy furniture if possible.</li><li><b>Hold On</b> until the shaking stops.</li><li>Stay away from windows. Do not use lifts.</li><li>When safe, expect aftershocks and check for injuries or hazards.</li><li>If you are outdoors, move to an open area away from buildings, trees and power lines.</li></ol></section>
+<p class="foot">Prototype limitation: this page uses a simulated sample event. It is not connected to a seismic sensor or live earthquake feed and cannot predict earthquakes or provide guaranteed early warning. In India, call 112 for immediate emergency assistance.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$('trigger').onclick=()=>{$('mag').textContent='6.4';$('place').textContent='Nepal region (sample)';$('depth').textContent='10 km';$('alertText').textContent='Sample magnitude 6.4 event shown near the Nepal region. Follow local official instructions and take protective action if shaking is felt.';$('alert').classList.add('show');$('alert').scrollIntoView({behavior:'smooth',block:'center'});};
+$('reset').onclick=()=>{$('mag').textContent='No event';$('place').textContent='Monitoring demo';$('depth').textContent='—';$('alert').classList.remove('show');};
+</script></body></html>
