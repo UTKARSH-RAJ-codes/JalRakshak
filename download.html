@@ -13,6 +13,24 @@
 body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#071923;overflow-x:hidden}
 body:before,body:after{content:"";position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.17;pointer-events:none;z-index:-1}
 body:before{background:#28d8b0;top:5%;left:-150px}body:after{background:#319ce0;right:-150px;bottom:0}
+
+.landscape{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#294f60 0%,#799a98 43%,#d0c9a5 68%,#193f3b 100%)}
+.landscape:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061b28a8,#071d2b45 55%,#071d2b80),linear-gradient(0deg,#061a24 0%,transparent 72%)}
+.sun{position:absolute;right:16%;top:12%;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#fff0c2 0%,#f4d89c 35%,#f4d89c00 72%);filter:blur(3px);animation:sunGlow 8s ease-in-out infinite alternate}
+.mountain{position:absolute;left:-12%;width:125%;border-radius:50% 50% 0 0 / 24% 24% 0 0}
+.mountain.far{height:52%;bottom:20%;background:linear-gradient(160deg,#9bb3a0,#547d75 58%,#365e58);opacity:.85;filter:blur(1px)}
+.mountain.mid{height:45%;bottom:7%;left:-18%;width:138%;background:linear-gradient(160deg,#5c896f,#2c624f 60%,#19483e);transform:rotate(4deg);box-shadow:inset 0 20px 35px #d7e8cb33}
+.mountain.near{height:37%;bottom:-13%;background:linear-gradient(175deg,#32644e,#174538 60%,#092e30);transform:rotate(-3deg);box-shadow:inset 0 20px 35px #d7e8cb22}
+.mist{position:absolute;left:-20%;width:140%;height:90px;border-radius:50%;background:#e5eddb;filter:blur(30px);opacity:.23;animation:mistDrift 22s ease-in-out infinite alternate}
+.mist.one{top:48%}.mist.two{top:62%;animation-delay:-10s;opacity:.16}
+.cloud{position:absolute;top:22%;left:-25%;width:240px;height:36px;border-radius:50%;background:#eef1e7;filter:blur(17px);opacity:.3;animation:cloudDrift 48s linear infinite}
+.cloud.two{top:34%;animation-duration:65s;animation-delay:-24s}
+.wrap{position:relative;z-index:1}
+@keyframes mistDrift{from{transform:translateX(-5%) translateY(0)}to{transform:translateX(8%) translateY(-14px)}}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(150vw)}}
+@keyframes sunGlow{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1.05)}}
+@media(max-width:650px){.sun{right:8%;top:10%;width:135px;height:135px}.mountain.far{height:45%;bottom:24%}.mountain.mid{height:39%;bottom:10%}.mountain.near{height:32%;bottom:-10%}}
+
 .wrap{max-width:1080px;margin:auto;padding:24px 22px 54px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.2px}
@@ -45,13 +63,18 @@ h1 span{background:linear-gradient(90deg,#67e9c5,#71d6f2);-webkit-background-cli
 .steps strong{display:block;color:#7cebd1;font-size:13px;margin-bottom:7px}
 .steps p{font-size:12px;color:#adc3cb;line-height:1.7;margin:0}
 footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
-@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}\n@keyframes mistDrift{from{transform:translateX(-5%) translateY(0)}to{transform:translateX(8%) translateY(-15px)}}\n@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(150vw)}}\n@keyframes sunGlow{from{opacity:.65;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes mistDrift{from{transform:translateX(-5%) translateY(0)}to{transform:translateX(8%) translateY(-15px)}}
+@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(150vw)}}
+@keyframes sunGlow{from{opacity:.65;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
 @keyframes shine{0%,60%{left:-45%}100%{left:130%}}
 @media(max-width:650px){.wrap{padding:17px 15px 38px}.hero{padding:58px 0 22px}h1{letter-spacing:-1.7px}.lead{font-size:14px}.download-zone{margin:62px auto 30px}.download-btn{min-height:88px;font-size:18px}.features{grid-template-columns:1fr;margin-top:38px}.feature{display:grid;grid-template-columns:44px 1fr;column-gap:13px;padding:17px}.feature-icon{grid-row:span 2}.feature h3{margin:2px 0 5px}.steps{grid-template-columns:1fr}.install{padding:19px}.navlink{font-size:11px;padding:9px 11px}}
-@media(max-width:650px){.landscape:before{right:8%;top:10%;width:140px;height:140px}.mountain.far{height:45%;bottom:24%}.mountain.mid{height:39%;bottom:10%}.mountain.near{height:32%;bottom:-10%}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:650px){.landscape:before{right:8%;top:10%;width:140px;height:140px}.mountain.far{height:45%;bottom:24%}.mountain.mid{height:39%;bottom:10%}.mountain.near{height:32%;bottom:-10%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="landscape" aria-hidden="true"><div class="sun"></div><div class="mountain far"></div><div class="mountain mid"></div><div class="mountain near"></div><div class="mist one"></div><div class="mist two"></div><div class="cloud"></div><div class="cloud two"></div></div>
 <div class="wrap">
 <nav><div class="brand"><div class="logo">JR</div><div>Rakshak<small>PERSONAL DISASTER SAFETY</small></div></div><a class="navlink" href="/">← Back to dashboard</a></nav>
 <main>
