@@ -1,4 +1,4 @@
-# JalRakshak: Vercel + Supabase backend
+# Rakshak: Vercel + Supabase backend
 
 This project starts from the uploaded `index.html` and keeps its original browser features and API paths:
 
