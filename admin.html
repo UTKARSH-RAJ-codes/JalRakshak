@@ -1,39 +1,45 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JalRakshak Responder Console</title><meta name="theme-color" content="#087f73"><style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#102033;background:#f4f8fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:20px}.card{background:#fff;border:1px solid #dbe5ed;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 8px 22px #1830460d}h1{margin:0 0 6px}p,.muted{color:#60758b}.row{display:flex;gap:8px;flex-wrap:wrap}input,textarea,select,button{font:inherit;border:1px solid #dbe5ed;border-radius:10px;padding:10px}input{min-width:240px;flex:1}button{background:#087f73;color:#fff;border:0;cursor:pointer}.incident{border-top:1px solid #e4ebf0;padding:14px 0}.incident:first-child{border-top:0}.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:#fff1d6;color:#875900;font-size:12px}.tag.resolved{background:#e3f7ec;color:#176b3c}.small{font-size:13px}.error{color:#b42318}.success{color:#067647}a{color:#087f73}
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#102033;background:#f4f8fb}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:20px}.card{background:#fff;border:1px solid #dbe5ed;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 8px 22px #1830460d}h1{margin:0 0 6px}p,.muted{color:#60758b}.row{display:flex;gap:8px;flex-wrap:wrap}input,textarea,select,button{font:inherit;border:1px solid #dbe5ed;border-radius:10px;padding:10px}input{min-width:240px;flex:1}button{background:#087f73;color:#fff;border:0;cursor:pointer}.incident{border-top:1px solid #e4ebf0;padding:14px 0}.incident:first-child{border-top:0}.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:#fff1d6;color:#875900;font-size:12px}.tag.resolved{background:#e3f7ec;color:#176b3c}.small{font-size:13px}.error{color:#b42318}.success{color:#067647}a{color:#087f73}.filters{margin:12px 0}.filters input{min-width:220px}.filters select{min-width:170px;background:#fff}.count{font-size:13px;color:#60758b;margin:8px 0}
 </style></head><body><main class="wrap"><h1>JalRakshak Responder Console</h1><p>Private incident view. Keep the admin token secret. This is a basic operator console, not an emergency-dispatch system.</p>
-<section class="card"><h3>Admin access</h3><div class="row"><input id="token" type="password" placeholder="Paste ADMIN_API_TOKEN"><button id="save">Use token</button><button id="refresh">Refresh incidents</button></div><p id="status" class="small">Token is held in this browser tab only.</p></section>
+<section class="card"><h3>Admin access</h3><div class="row"><input id="token" type="password" placeholder="Paste ADMIN_API_TOKEN" autocomplete="off"><button id="save">Use token</button><button id="refresh">Refresh incidents</button></div><p id="status" class="small">Token is held in this browser tab only.</p></section>
 <section class="card">
   <h3>Email configuration test</h3>
   <p>Send a test email to the configured admin email. This does not create an SOS alert.</p>
   <button id="testEmail">Send test email</button>
   <p id="emailResult" class="small">Email test has not been run.</p>
 </section>
-  <section class="card"><h3>Recent SOS incidents</h3><div id="incidents" class="muted">Enter your admin token and refresh.</div></section></main>
+<section class="card"><h3>Recent SOS incidents</h3>
+  <div class="row filters">
+    <input id="searchIncidents" type="search" placeholder="Search code, message or location" aria-label="Search incidents">
+    <select id="statusFilter" aria-label="Filter by incident status">
+      <option value="all">All statuses</option>
+      <option value="open">Open</option>
+      <option value="acknowledged">Acknowledged</option>
+      <option value="responding">Responding</option>
+      <option value="resolved">Resolved</option>
+      <option value="cancelled">Cancelled</option>
+    </select>
+  </div>
+  <p id="resultCount" class="count">No incidents loaded.</p>
+  <div id="incidents" class="muted">Enter your admin token and refresh.</div>
+</section></main>
 <script>
-const $=id=>document.getElementById(id);let token='';
+const $=id=>document.getElementById(id);let token='';let allIncidents=[];
 $('save').onclick=()=>{token=$('token').value.trim();$('status').textContent=token?'Token loaded for this tab.':'Enter a token.';};
 $('refresh').onclick=load;
-  $('testEmail').onclick = async () => {
+$('searchIncidents').addEventListener('input',renderIncidents);
+$('statusFilter').addEventListener('change',renderIncidents);
+$('testEmail').onclick = async () => {
   if (!token) {
     $('emailResult').textContent = 'Enter and load your admin token first.';
     return;
   }
-
   $('emailResult').textContent = 'Sending test email...';
-
   try {
-    const r = await fetch('/api/admin/email-test', {
-      method: 'POST',
-      headers: {
-        Authorization: 'Bearer ' + token
-      }
-    });
-
+    const r = await fetch('/api/admin/email-test', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
     const d = await r.json();
-
     if (!r.ok) throw Error(d.detail || 'Email test failed.');
-
     $('emailResult').textContent = d.message || 'Test email accepted by Resend.';
     $('emailResult').className = 'small success';
   } catch (e) {
@@ -41,13 +47,40 @@ $('refresh').onclick=load;
     $('emailResult').className = 'small error';
   }
 };
-async function load(){if(!token){$('status').textContent='Enter ADMIN_API_TOKEN first.';return;}$('status').textContent='Loading…';try{const r=await fetch('/api/admin/incidents',{headers:{Authorization:'Bearer '+token}});const d=await r.json();if(!r.ok)throw Error(d.detail||'Request failed');$('status').textContent=`Loaded ${d.incidents.length} incidents.`;$('incidents').innerHTML=d.incidents.map(x=>`<article class="incident"><b>${esc(x.incident_code||x.id)}</b> <span class="tag ${x.status==='resolved'?'resolved':''}">${esc(x.status)}</span><p>${esc(x.message)}</p><p class="small">${new Date(x.created_at).toLocaleString()} · ${esc(x.latitude)}, ${esc(x.longitude)} · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(x.latitude+','+x.longitude)}">Open map</a></p><p class="small">Notifications: ${esc(JSON.stringify(x.notification_status||{}))}</p><div class="row"><select id="status-${x.id}">
-  <option value="open" ${x.status==='open'?'selected':''}>Open</option>
-  <option value="acknowledged" ${x.status==='acknowledged'?'selected':''}>Acknowledged</option>
-  <option value="responding" ${x.status==='responding'?'selected':''}>Responding</option>
-  <option value="resolved" ${x.status==='resolved'?'selected':''}>Resolved</option>
-  <option value="cancelled" ${x.status==='cancelled'?'selected':''}>Cancelled</option>
-</select><input id="note-${x.id}" placeholder="Responder update"><button onclick="updateIncident('${x.id}')">Save update</button></div><div id="result-${x.id}" class="small"></div></article>`).join('')||'No SOS incidents yet.';}catch(e){$('status').textContent=e.message;$('status').className='small error';}}
-async function updateIncident(id){const update_message=$('note-'+id).value.trim();if(!update_message){$('result-'+id).textContent='Enter an update message.';return;}try{const r=await fetch('/api/admin/updates',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({incident_id:id,update_message,status:$('status-'+id).value})});const d=await r.json();if(!r.ok)throw Error(d.detail||'Update failed');$('result-'+id).textContent='Update saved.';load();}catch(e){$('result-'+id).textContent=e.message;}}
+async function load(){
+  if(!token){$('status').textContent='Enter ADMIN_API_TOKEN first.';return;}
+  $('status').textContent='Loading…';
+  try{
+    const r=await fetch('/api/admin/incidents',{headers:{Authorization:'Bearer '+token}});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.detail||'Request failed');
+    allIncidents=Array.isArray(d.incidents)?d.incidents:[];
+    $('status').textContent='Loaded '+allIncidents.length+' incidents.';
+    renderIncidents();
+  }catch(e){$('status').textContent=e.message;$('status').className='small error';}
+}
+function renderIncidents(){
+  const query=$('searchIncidents').value.trim().toLowerCase();
+  const status=$('statusFilter').value;
+  const filtered=allIncidents.filter(x=>{
+    const matchesStatus=status==='all'||String(x.status||'').toLowerCase()===status;
+    const searchable=[x.incident_code,x.id,x.message,x.status,x.latitude,x.longitude,x.session_id].join(' ').toLowerCase();
+    return matchesStatus&&searchable.includes(query);
+  });
+  $('resultCount').textContent='Showing '+filtered.length+' of '+allIncidents.length+' incidents';
+  $('incidents').innerHTML=filtered.map(x=>'<article class="incident"><b>'+esc(x.incident_code||x.id)+'</b> <span class="tag '+(x.status==='resolved'?'resolved':'')+'">'+esc(x.status)+'</span><p>'+esc(x.message)+'</p><p class="small">'+esc(new Date(x.created_at).toLocaleString())+' · '+esc(x.latitude)+', '+esc(x.longitude)+' · <a target="_blank" rel="noopener" href="https://www.google.com/maps?q='+encodeURIComponent(x.latitude+','+x.longitude)+'">Open map</a></p><p class="small">Notifications: '+esc(JSON.stringify(x.notification_status||{}))+'</p><div class="row"><select id="status-'+esc(x.id)+'"><option value="open" '+(x.status==='open'?'selected':'')+'>Open</option><option value="acknowledged" '+(x.status==='acknowledged'?'selected':'')+'>Acknowledged</option><option value="responding" '+(x.status==='responding'?'selected':'')+'>Responding</option><option value="resolved" '+(x.status==='resolved'?'selected':'')+'>Resolved</option><option value="cancelled" '+(x.status==='cancelled'?'selected':'')+'>Cancelled</option></select><input id="note-'+esc(x.id)+'" placeholder="Responder update"><button onclick="updateIncident(\''+esc(x.id)+'\')">Save update</button></div><div id="result-'+esc(x.id)+'" class="small"></div></article>').join('')||'<p class="muted">No incidents match these filters.</p>';
+}
+async function updateIncident(id){
+  const note=$('note-'+id);
+  const update_message=note?note.value.trim():'';
+  if(!update_message){$('result-'+id).textContent='Enter an update message.';return;}
+  try{
+    const r=await fetch('/api/admin/updates',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({incident_id:id,update_message,status:$('status-'+id).value})});
+    const d=await r.json();
+    if(!r.ok)throw Error(d.detail||'Update failed');
+    $('result-'+id).textContent='Update saved.';
+    await load();
+  }catch(e){$('result-'+id).textContent=e.message;}
+}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script></body></html>
