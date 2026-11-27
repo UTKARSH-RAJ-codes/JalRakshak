@@ -17,7 +17,97 @@
 <p class="foot">Prototype limitation: this page uses a simulated sample event. It is not connected to a seismic sensor or live earthquake feed and cannot predict earthquakes or provide guaranteed early warning. In India, call 112 for immediate emergency assistance.</p>
 </main>
 <script>
-const $=id=>document.getElementById(id);\nconst USGS_FEED='https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';\nfunction safeText(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));}\nasync function loadEarthquakes(){const status=$('feedStatus'),list=$('feedList');status.textContent='Loading recent USGS reports…';list.innerHTML='';try{const response=await fetch(USGS_FEED,{cache:'no-store'});if(!response.ok)throw new Error('USGS feed returned HTTP '+response.status);const data=await response.json();const events=(data.features||[]).filter(f=>{const c=f.geometry?.coordinates||[];return c.length>=3&&c[1]>=5&&c[1]<=38&&c[0]>=65&&c[0]<=100;}).sort((a,b)=>(b.properties?.time||0)-(a.properties?.time||0)).slice(0,8);status.textContent='USGS feed updated '+new Date(data.metadata?.generated||Date.now()).toLocaleString()+' · India & nearby region · '+events.length+' matching event(s) in this feed';if(!events.length){list.innerHTML='<p class=\"feed-status\">No matching events in the selected region were listed in the USGS past-day feed. This does not mean there is no seismic activity.</p>';return;}list.innerHTML=events.map(f=>{const p=f.properties||{},c=f.geometry.coordinates;return '<article class=\"event\"><div class=\"event-top\"><span class=\"mag\">M '+(p.mag??'N/A')+'</span><b>'+safeText(p.place||'Location unavailable')+'</b></div><small>'+new Date(p.time).toLocaleString()+' · Depth: '+(Number(c[2]).toFixed(1))+' km</small><small><a href=\"'+safeText(p.url)+'\" target=\"_blank\" rel=\"noopener\">Open USGS event details ↗</a></small></article>';}).join('');}catch(error){status.textContent='Could not load the live USGS feed: '+error.message;list.innerHTML='<p class=\"feed-status\">Check your internet connection or try Refresh. The earthquake simulator remains available for demonstration.</p>';}}
-$('trigger').onclick=()=>{$('mag').textContent='6.4';$('place').textContent='Nepal region (sample)';$('depth').textContent='10 km';$('alertText').textContent='Sample magnitude 6.4 event shown near the Nepal region. Follow local official instructions and take protective action if shaking is felt.';$('alert').classList.add('show');$('alert').scrollIntoView({behavior:'smooth',block:'center'});};
-$('reset').onclick=()=>{$('mag').textContent='No event';$('place').textContent='Monitoring demo';$('depth').textContent='—';$('alert').classList.remove('show');};\n$('refreshFeed').onclick=loadEarthquakes;\nloadEarthquakes();
+const $ = id => document.getElementById(id);
+const USGS_FEED = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
+
+function addText(parent, tag, text, className) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  parent.appendChild(el);
+  return el;
+}
+
+async function loadEarthquakes() {
+  const status = $('feedStatus');
+  const list = $('feedList');
+  status.textContent = 'Loading recent USGS reports…';
+  list.replaceChildren();
+
+  try {
+    const response = await fetch(USGS_FEED, { cache: 'no-store' });
+    if (!response.ok) throw new Error('USGS returned HTTP ' + response.status);
+
+    const data = await response.json();
+    const events = (data.features || [])
+      .filter(feature => {
+        const coordinates = feature.geometry && feature.geometry.coordinates;
+        return coordinates && coordinates.length >= 3 &&
+          coordinates[1] >= 5 && coordinates[1] <= 38 &&
+          coordinates[0] >= 65 && coordinates[0] <= 100;
+      })
+      .sort((a, b) => (b.properties.time || 0) - (a.properties.time || 0))
+      .slice(0, 8);
+
+    status.textContent = 'USGS feed updated ' +
+      new Date(data.metadata.generated || Date.now()).toLocaleString() +
+      ' · India & nearby region · ' + events.length + ' matching event(s)';
+
+    if (!events.length) {
+      addText(list, 'p', 'No matching events in the selected region were listed in the USGS past-day feed. This does not mean there is no seismic activity.', 'feed-status');
+      return;
+    }
+
+    events.forEach(feature => {
+      const properties = feature.properties || {};
+      const coordinates = feature.geometry.coordinates;
+      const article = document.createElement('article');
+      article.className = 'event';
+
+      const top = document.createElement('div');
+      top.className = 'event-top';
+      addText(top, 'span', 'M ' + (properties.mag == null ? 'N/A' : properties.mag), 'mag');
+      addText(top, 'b', properties.place || 'Location unavailable');
+      article.appendChild(top);
+
+      addText(article, 'small', new Date(properties.time).toLocaleString() +
+        ' · Depth: ' + Number(coordinates[2]).toFixed(1) + ' km');
+
+      if (properties.url) {
+        const link = document.createElement('a');
+        link.href = properties.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Open USGS event details ↗';
+        const line = document.createElement('small');
+        line.appendChild(link);
+        article.appendChild(line);
+      }
+
+      list.appendChild(article);
+    });
+  } catch (error) {
+    status.textContent = 'Could not load USGS feed: ' + error.message;
+    addText(list, 'p', 'Check your connection or try Refresh. The simulator is still available.', 'feed-status');
+  }
+}
+
+$('trigger').onclick = () => {
+  $('mag').textContent = '6.4';
+  $('place').textContent = 'Nepal region (sample)';
+  $('depth').textContent = '10 km';
+  $('alertText').textContent = 'Sample magnitude 6.4 event shown near the Nepal region. Follow local official instructions and take protective action if shaking is felt.';
+  $('alert').classList.add('show');
+  $('alert').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+$('reset').onclick = () => {
+  $('mag').textContent = 'No event';
+  $('place').textContent = 'Monitoring demo';
+  $('depth').textContent = '—';
+  $('alert').classList.remove('show');
+};
+
+$('refreshFeed').onclick = loadEarthquakes;
+loadEarthquakes();
 </script></body></html>
