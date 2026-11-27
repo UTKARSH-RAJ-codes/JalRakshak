@@ -81,7 +81,7 @@ export default async function handler(req, res) {
   if (session_id) {
     const rows = [
       ...earthquakes.map(q => ({
-        session_id, event_key: 'USGS:' + q.id, source: 'USGS', hazard_type: 'earthquake',
+        session_id, event_key: 'USGS:' + q.id, source: 'USGS', hazard_type: 'earthquake', last_seen_at: new Date().toISOString(),
         severity: q.magnitude >= 6 ? 'high' : q.magnitude >= 4.5 ? 'moderate' : 'low',
         title: 'M' + q.magnitude.toFixed(1) + ' · ' + q.place,
         event_time: q.time ? new Date(q.time).toISOString() : null,
@@ -89,7 +89,7 @@ export default async function handler(req, res) {
         details: { magnitude: q.magnitude, depth_km: q.depth_km, felt: q.felt }
       })),
       ...globalAlerts.map(a => ({
-        session_id, event_key: 'GDACS:' + a.id, source: 'GDACS',
+        session_id, event_key: 'GDACS:' + a.id, source: 'GDACS', last_seen_at: new Date().toISOString(),
         hazard_type: String(a.type || 'hazard').toLowerCase(),
         severity: ['red','orange','green'].includes(a.alert_level) ? a.alert_level : 'unknown',
         title: a.name, event_time: a.from ? new Date(a.from).toISOString() : null,
