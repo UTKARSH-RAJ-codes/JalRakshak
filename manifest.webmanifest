@@ -1,9 +1,23 @@
 {
-  "name": "JalRakshak Personal Disaster Safety",
+  "name": "JalRakshak - Disaster Safety",
   "short_name": "JalRakshak",
+  "description": "Emergency SOS, disaster safety guidance and earthquake report monitoring.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "background_color": "#f4f8fb",
   "theme_color": "#087f73",
-  "icons": []
+  "icons": [
+    {
+      "src": "/icons/jalrakshak.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
