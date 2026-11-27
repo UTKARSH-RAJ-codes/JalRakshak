@@ -1,0 +1,16 @@
+{
+  "name": "jalrakshak-vercel-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check api/health.js && node --check api/user/location.js && node --check api/user/weather.js && node --check api/user/risk.js && node --check api/user/contacts.js && node --check api/user/sos.js && node --check api/chat.js && node --check api/admin/incidents.js && node --check api/admin/updates.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0"
+  },
+  "devDependencies": {
+    "vercel": "^48.0.0"
+  }
+}
