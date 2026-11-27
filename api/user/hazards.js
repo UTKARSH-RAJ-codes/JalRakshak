@@ -1,4 +1,5 @@
-import { send, validCoordinates } from '../../lib/http.js';
+import { send, validCoordinates, validSessionId } from '../../lib/http.js';
+import { db } from '../../lib/db.js';
 
 const USGS = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
 const GDACS = 'https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH';
@@ -74,8 +75,43 @@ export default async function handler(req, res) {
     score += points;
     drivers.push({ hazard: 'Global alerts', score: points, detail: severeAlerts.length + ' orange/red GDACS event(s) in the regional search', source: 'GDACS' });
   }
+  const session_id = validSessionId(req.query.session_id);
+  let history_saved = 0;
+  let history_warning = null;
+  if (session_id) {
+    const rows = [
+      ...earthquakes.map(q => ({
+        session_id, event_key: 'USGS:' + q.id, source: 'USGS', hazard_type: 'earthquake',
+        severity: q.magnitude >= 6 ? 'high' : q.magnitude >= 4.5 ? 'moderate' : 'low',
+        title: 'M' + q.magnitude.toFixed(1) + ' · ' + q.place,
+        event_time: q.time ? new Date(q.time).toISOString() : null,
+        distance_km: q.distance_km, latitude: q.lat, longitude: q.lon, source_url: q.url,
+        details: { magnitude: q.magnitude, depth_km: q.depth_km, felt: q.felt }
+      })),
+      ...globalAlerts.map(a => ({
+        session_id, event_key: 'GDACS:' + a.id, source: 'GDACS',
+        hazard_type: String(a.type || 'hazard').toLowerCase(),
+        severity: ['red','orange','green'].includes(a.alert_level) ? a.alert_level : 'unknown',
+        title: a.name, event_time: a.from ? new Date(a.from).toISOString() : null,
+        distance_km: a.distance_km, latitude: a.lat, longitude: a.lon, source_url: a.url,
+        details: { alert_level: a.alert_level, event_type: a.type, valid_to: a.to }
+      }))
+    ];
+    if (rows.length) {
+      try {
+        const { data, error } = await db().from('hazard_event_history')
+          .upsert(rows, { onConflict: 'session_id,event_key', ignoreDuplicates: false })
+          .select('id');
+        if (error) throw error;
+        history_saved = data?.length || rows.length;
+      } catch (error) {
+        history_warning = 'Hazard history could not be saved. Apply the Supabase migration.';
+        console.warn('hazard history save failed:', error.message);
+      }
+    }
+  }
   return send(res, 200, {
-    checked_at: new Date().toISOString(), center: { lat, lon }, radius_km: radius,
+    checked_at: new Date().toISOString(), history_saved, history_warning, center: { lat, lon }, radius_km: radius,
     earthquakes, global_alerts: globalAlerts, drivers,
     risk: { score, level: riskLevel(score), explanation: 'Screening score combines the nearest reported M4.5+ earthquake within the selected radius and orange/red GDACS events. It is not a forecast, official warning, or probability of impact.' },
     sources: { earthquakes: quakeResult.status === 'fulfilled' ? 'USGS' : 'unavailable', global_alerts: gdacsResult.status === 'fulfilled' ? 'GDACS' : 'unavailable' },
