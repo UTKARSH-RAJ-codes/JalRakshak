@@ -19,12 +19,83 @@ const $=id=>document.getElementById(id);let pos=null,lastAnswer='';const session
 const map=L.map('map').setView([30.3165,78.0322],9);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors'}).addTo(map);let marker=null;
 async function api(path,opt={}){const r=await fetch('/api'+path,opt);const d=await r.json();if(!r.ok)throw new Error(d.detail||'Request failed');return d}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),3500)}
-function getLocation(){if(!navigator.geolocation)return toast('GPS is not available in this browser.');$('locationText').textContent='Requesting your location…';navigator.geolocation.getCurrentPosition(async p=>{pos=[p.coords.latitude,p.coords.longitude];$('accuracy').textContent='±'+Math.round(p.coords.accuracy)+' m';map.setView(pos,15);if(marker)marker.remove();marker=L.marker(pos).addTo(map).bindPopup('Your shared location').openPopup();$('locationText').textContent='Live location shared for this session.';try{const d=await api('/user/location',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,lat:pos[0],lon:pos[1],accuracy_m:p.coords.accuracy})});toast('Location saved to the JalRakshak database.');}catch(e){toast('Location saved locally but server storage failed.')}loadLocal();},e=>{toast('Location permission was not granted: '+e.message)}, {enableHighAccuracy:true,timeout:10000,maximumAge:30000})}
+
+function getLocation() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      toast('GPS is not available in this browser.');
+      reject(new Error('GPS unavailable'));
+      return;
+    }
+
+    $('locationText').textContent = 'Requesting your location…';
+
+    navigator.geolocation.getCurrentPosition(
+      async (p) => {
+        pos = [p.coords.latitude, p.coords.longitude];
+
+        $('accuracy').textContent =
+          '±' + Math.round(p.coords.accuracy) + ' m';
+
+        map.setView(pos, 15);
+
+        if (marker) marker.remove();
+
+        marker = L.marker(pos)
+          .addTo(map)
+          .bindPopup('Your shared location')
+          .openPopup();
+
+        $('locationText').textContent =
+          'Live location shared for this session.';
+
+        try {
+          await api('/user/location', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              session_id: sessionId,
+              lat: pos[0],
+              lon: pos[1],
+              accuracy_m: p.coords.accuracy
+            })
+          });
+
+          toast('Location saved to the JalRakshak database.');
+        } catch (e) {
+          toast('GPS captured, but server storage failed.');
+        }
+
+        await loadLocal();
+        resolve(pos);
+      },
+
+      (e) => {
+        toast('Location permission was not granted: ' + e.message);
+        reject(e);
+      },
+
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 30000
+      }
+    );
+  });
+}
+
 async function loadLocal(){if(!pos)return;try{const [w,r]=await Promise.all([api('/user/weather?lat='+pos[0]+'&lon='+pos[1]),api('/user/risk?lat='+pos[0]+'&lon='+pos[1]+'&session_id='+encodeURIComponent(sessionId))]);const c=w.current||{};$('temp').textContent=c.temperature_2m!=null?Math.round(c.temperature_2m)+'°C':'—';$('weatherSub').textContent='Rain '+(c.rain??0)+' mm · wind '+Math.round(c.wind_speed_10m??0)+' km/h';$('wTemp').textContent=(c.temperature_2m??'—')+' °C';$('wRain').textContent=(c.rain??0)+' mm';$('wHum').textContent=(c.relative_humidity_2m??'—')+'%';$('wWind').textContent=Math.round(c.wind_speed_10m??0)+' km/h';$('weatherTime').textContent=c.time?new Date(c.time).toLocaleTimeString():'';$('risk').textContent=r.level;$('risk').className='value risk-'+r.level.toLowerCase();$('riskWhy').textContent=r.reasons?.length?r.reasons.join(' · '):'No active local risk signal detected';}catch(e){$('weatherSub').textContent='Weather/risk service unavailable';}}
 async function contacts(){try{const d=await api('/user/contacts?session_id='+encodeURIComponent(sessionId));$('contacts').innerHTML=d.items.map(x=>`<div class="contact"><div><div class="name">${esc(x.name)}</div><small>${esc(x.kind)} · ${esc(x.available||'')}</small></div><a class="call" href="tel:${esc(x.number)}">Call ${esc(x.number)}</a></div>`).join('')||'<p class="sub">No trusted contacts saved yet.</p>'}catch(e){$('contacts').textContent='Emergency contacts are temporarily unavailable.'}}
 async function addContact(){const name=$('contactName').value.trim(),number=$('contactNumber').value.trim();if(!name||!number)return toast('Enter a contact name and phone number.');try{await api('/user/contacts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,name,number})});$('contactName').value='';$('contactNumber').value='';await contacts();toast('Trusted contact saved.')}catch(e){toast('Could not save contact: '+e.message)}}
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-async function sos(){if(!pos){getLocation();return toast('Share location first. SOS will use that GPS position.')}$('modalBody').innerHTML='<div class="danger-note"><b>Your current GPS position will be sent to the JalRakshak server.</b><br><br>Use SOS only for a real emergency. Dispatch notification to guards/authorities requires the deployment notification connector.</div><div style="display:flex;gap:8px;margin-top:14px"><button style="background:var(--danger);color:#fff;font-weight:800" onclick="confirmSOS()">Confirm SOS</button><button onclick="closeModal()">Cancel</button></div>';$('modal').classList.add('show')}
+async function sos() {
+  if (!pos) {
+    try {
+      await getLocation();
+    } catch (e) {
+      return;
+    }
+  }$('modalBody').innerHTML='<div class="danger-note"><b>Your current GPS position will be sent to the JalRakshak server.</b><br><br>Use SOS only for a real emergency. Dispatch notification to guards/authorities requires the deployment notification connector.</div><div style="display:flex;gap:8px;margin-top:14px"><button style="background:var(--danger);color:#fff;font-weight:800" onclick="confirmSOS()">Confirm SOS</button><button onclick="closeModal()">Cancel</button></div>';$('modal').classList.add('show')}
 async function confirmSOS(){try{const r=await api('/user/sos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session_id:sessionId,lat:pos[0],lon:pos[1],accuracy_m:parseFloat(($('accuracy').textContent||'').replace(/[^0-9.]/g,''))||null,message:'Emergency assistance requested from citizen app'})});closeModal();const n=r.notifications||{};const sms=(n.trusted_contact_sms||[]).filter(x=>x.status==='accepted_by_provider').length;const state=x=>x?.status==='accepted_by_provider'||x?.status==='accepted_by_endpoint'?'accepted by provider':x?.status==='not_configured'?'not configured':x?.status==='test_mode_not_sent'?'not sent (test mode)':'failed';const admin=state(n.admin_email),hook=state(n.responder_webhook);const testNote=n.test_mode?' Test mode is ON, so no outbound notifications were sent.':'';const summary=`SOS recorded: ${r.incident_code}. Contact SMS accepted by provider: ${sms}. Admin email: ${admin}. Responder webhook: ${hook}.${testNote} Provider acceptance does not confirm a person received or acted on the alert. For immediate danger in India, call 112.`;toast('SOS recorded. Check notification status.');append(summary,'ai')}catch(e){toast('SOS failed: '+e.message)}}
 function closeModal(){$('modal').classList.remove('show')}
 async function askAssistant(q){$('chatInput').value=q;await sendChat()}
