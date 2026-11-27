@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#071923;--panel:#102b39;--mint:#52e0c0;--cyan:#60c8ef;--text:#effcfb;--muted:#a5bdc7}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 28%,#124b50 0%,#0a2935 36%,#071923 75%);overflow-x:hidden}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:#071923;overflow-x:hidden}
 body:before,body:after{content:"";position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.17;pointer-events:none;z-index:-1}
 body:before{background:#28d8b0;top:5%;left:-150px}body:after{background:#319ce0;right:-150px;bottom:0}
 .wrap{max-width:1080px;margin:auto;padding:24px 22px 54px}
@@ -45,10 +45,10 @@ h1 span{background:linear-gradient(90deg,#67e9c5,#71d6f2);-webkit-background-cli
 .steps strong{display:block;color:#7cebd1;font-size:13px;margin-bottom:7px}
 .steps p{font-size:12px;color:#adc3cb;line-height:1.7;margin:0}
 footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
-@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}\n@keyframes mistDrift{from{transform:translateX(-5%) translateY(0)}to{transform:translateX(8%) translateY(-15px)}}\n@keyframes cloudDrift{from{transform:translateX(0)}to{transform:translateX(150vw)}}\n@keyframes sunGlow{from{opacity:.65;transform:scale(.96)}to{opacity:.95;transform:scale(1.05)}}
 @keyframes shine{0%,60%{left:-45%}100%{left:130%}}
 @media(max-width:650px){.wrap{padding:17px 15px 38px}.hero{padding:58px 0 22px}h1{letter-spacing:-1.7px}.lead{font-size:14px}.download-zone{margin:62px auto 30px}.download-btn{min-height:88px;font-size:18px}.features{grid-template-columns:1fr;margin-top:38px}.feature{display:grid;grid-template-columns:44px 1fr;column-gap:13px;padding:17px}.feature-icon{grid-row:span 2}.feature h3{margin:2px 0 5px}.steps{grid-template-columns:1fr}.install{padding:19px}.navlink{font-size:11px;padding:9px 11px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+@media(max-width:650px){.landscape:before{right:8%;top:10%;width:140px;height:140px}.mountain.far{height:45%;bottom:24%}.mountain.mid{height:39%;bottom:10%}.mountain.near{height:32%;bottom:-10%}}\n@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
