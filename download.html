@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071d2b">
+<title>Download JalRakshak | Stay Ready. Stay Safe.</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/jalrakshak.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--bg:#071923;--panel:#102b39;--mint:#52e0c0;--cyan:#60c8ef;--text:#effcfb;--muted:#a5bdc7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 28%,#124b50 0%,#0a2935 36%,#071923 75%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(90px);opacity:.17;pointer-events:none;z-index:-1}
+body:before{background:#28d8b0;top:5%;left:-150px}body:after{background:#319ce0;right:-150px;bottom:0}
+.wrap{max-width:1080px;margin:auto;padding:24px 22px 54px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.2px}
+.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#51e0c1,#159c9d);display:grid;place-items:center;color:#06333a;font-size:20px;box-shadow:0 8px 30px #37d9b344}
+.brand small{display:block;color:var(--muted);font-size:11px;font-weight:550;letter-spacing:.8px;margin-top:2px}
+.navlink{color:#c8e9e7;text-decoration:none;font-size:13px;padding:10px 14px;border:1px solid #ffffff20;border-radius:999px}
+.hero{text-align:center;padding:72px 0 44px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #64e8c34d;background:#51e0c014;color:#9af3dc;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+.pulse{width:7px;height:7px;border-radius:50%;background:#55e6bd;box-shadow:0 0 12px #55e6bd}
+h1{font-size:clamp(38px,7vw,66px);line-height:1.04;letter-spacing:-2.6px;margin:22px 0 14px}
+h1 span{background:linear-gradient(90deg,#67e9c5,#71d6f2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:610px;margin:0 auto;color:#b4cbd2;font-size:16px;line-height:1.7}
+.download-zone{display:flex;justify-content:center;margin:70px auto 42px}
+.download-wrap{position:relative;width:min(390px,90vw);padding-top:20px}
+.float-tag{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);background:#f5fffc;color:#063a3b;border-radius:999px;padding:9px 21px;font-size:11px;font-weight:950;letter-spacing:2px;box-shadow:0 8px 30px #0006;animation:float 2.6s ease-in-out infinite}
+.download-btn{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:104px;padding:22px 25px;border:1px solid #a9ffeb;border-radius:25px;background:linear-gradient(110deg,#35c9a7,#22aeb7 58%,#3199ca);color:#032d35;font-size:22px;font-weight:950;letter-spacing:1.2px;text-decoration:none;box-shadow:0 18px 55px #1ec9ae4a,inset 0 1px #ffffffa6;cursor:pointer;transition:transform .2s,box-shadow .2s;overflow:hidden}
+.download-btn:before{content:"";position:absolute;top:-80%;left:-35%;width:35%;height:260%;background:#ffffff55;transform:rotate(25deg);animation:shine 4s ease-in-out infinite}
+.download-btn:hover{transform:translateY(-4px);box-shadow:0 24px 65px #1ec9ae70}
+.download-btn:active{transform:scale(.985)}
+.download-btn svg{width:27px;height:27px;flex:none}
+.download-note{text-align:center;color:#9bb8c1;font-size:12px;margin-top:15px;line-height:1.6}
+#status{min-height:22px;text-align:center;color:#9af3dc;font-size:13px;margin-top:10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
+.feature{background:linear-gradient(145deg,#153747cc,#0d2734cc);border:1px solid #c2f5ed1c;border-radius:20px;padding:22px;text-align:left;box-shadow:0 15px 40px #0002}
+.feature-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#50dfc21b;color:#74ecd0;font-size:20px}
+.feature h3{font-size:15px;margin:16px 0 7px}.feature p{font-size:12px;line-height:1.65;color:#a8c0c8;margin:0}
+.install{margin-top:26px;padding:24px;border:1px solid #c2f5ed20;border-radius:20px;background:#0c2532bb}
+.install h2{font-size:18px;margin:0 0 16px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.steps strong{display:block;color:#7cebd1;font-size:13px;margin-bottom:7px}
+.steps p{font-size:12px;color:#adc3cb;line-height:1.7;margin:0}
+footer{text-align:center;color:#7897a2;font-size:11px;margin-top:34px}
+@keyframes float{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
+@keyframes shine{0%,60%{left:-45%}100%{left:130%}}
+@media(max-width:650px){.wrap{padding:17px 15px 38px}.hero{padding:58px 0 22px}h1{letter-spacing:-1.7px}.lead{font-size:14px}.download-zone{margin:62px auto 30px}.download-btn{min-height:88px;font-size:18px}.features{grid-template-columns:1fr;margin-top:38px}.feature{display:grid;grid-template-columns:44px 1fr;column-gap:13px;padding:17px}.feature-icon{grid-row:span 2}.feature h3{margin:2px 0 5px}.steps{grid-template-columns:1fr}.install{padding:19px}.navlink{font-size:11px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="brand"><div class="logo">JR</div><div>JalRakshak<small>PERSONAL DISASTER SAFETY</small></div></div><a class="navlink" href="/">← Back to dashboard</a></nav>
+<main>
+<section class="hero">
+<div class="eyebrow"><span class="pulse"></span> YOUR SAFETY COMPANION</div>
+<h1>Be ready.<br><span>Stay protected.</span></h1>
+<p class="lead">Get JalRakshak on your home screen for quicker access to safety tools, local risk information and emergency support.</p>
+<div class="download-zone">
+<div class="download-wrap">
+<div class="float-tag">DOWNLOAD</div>
+<button class="download-btn" id="downloadBtn" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+<span>DOWNLOAD APP</span>
+</button>
+<div class="download-note">Free to install · No app-store account required · Works on supported browsers</div>
+<div id="status" role="status" aria-live="polite"></div>
+</div>
+</div>
+</section>
+<section class="features" aria-label="App features">
+<article class="feature"><div class="feature-icon">🌍</div><h3>Stay informed</h3><p>Check local conditions, weather context and available disaster reports.</p></article>
+<article class="feature"><div class="feature-icon">🆘</div><h3>Reach for help</h3><p>Keep emergency tools and your trusted contacts easy to reach.</p></article>
+<article class="feature"><div class="feature-icon">📲</div><h3>Quick access</h3><p>Add JalRakshak to your home screen and open it like an app.</p></article>
+</section>
+<section class="install">
+<h2>How to install</h2>
+<div class="steps">
+<div><strong>ANDROID · CHROME</strong><p>Tap the Download App button. If no prompt appears, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
+<div><strong>IPHONE · SAFARI</strong><p>Tap the Share icon in Safari, scroll down and choose <b>Add to Home Screen</b>, then tap Add.</p></div>
+</div>
+</section>
+</main>
+<footer>JalRakshak · Stay aware. Stay prepared. In immediate danger in India, call 112.</footer>
+</div>
+<script>
+let installEvent=null;
+const button=document.getElementById('downloadBtn');
+const status=document.getElementById('status');
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;});
+button.addEventListener('click',async()=>{
+  if(installEvent){
+    installEvent.prompt();
+    const choice=await installEvent.userChoice;
+    status.textContent=choice.outcome==='accepted'?'JalRakshak installation started.':'You can install JalRakshak any time from your browser menu.';
+    installEvent=null;
+  }else if(isIOS){
+    status.textContent='On iPhone: tap Safari Share, then Add to Home Screen.';
+  }else{
+    status.textContent='Open your browser menu and choose Install app or Add to Home screen. If unavailable, open this page in Chrome or Edge over HTTPS.';
+  }
+});
+window.addEventListener('appinstalled',()=>{status.textContent='JalRakshak has been installed successfully.';});
+if('serviceWorker' in navigator && location.protocol==='https:'){navigator.serviceWorker.register('/sw.js').catch(()=>{});}
+</script>
+</body>
+</html>
