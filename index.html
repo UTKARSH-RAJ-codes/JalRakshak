@@ -123,6 +123,68 @@ body{background:radial-gradient(ellipse at 85% 0%,#d9f1eb 0,transparent 34%),lin
 @media(max-width:700px){.app{padding-top:11px}.hero{min-height:0;padding:27px 22px}.hero h1{font-size:29px}.stat{min-height:118px}.stat .value{font-size:27px}.quick-nav{top:4px;margin-top:9px}.head{padding:17px 16px 0}.body{padding:15px 16px 18px}}
 @media(max-width:460px){.hero{padding:24px 18px;border-radius:21px}.hero h1{font-size:26px}.hero p{font-size:13px}.quick-nav a{padding:8px 10px}.guide-grid{grid-template-columns:1fr}.stat{padding:14px}.stat .label{font-size:10px}}
 
+
+/* Coordinated dashboard palette: teal, blue, amber and coral */
+:root{
+  --teal:#087f73;--teal-soft:#e5f5f0;
+  --blue:#3478c8;--blue-soft:#eaf2ff;
+  --amber:#b77912;--amber-soft:#fff5df;
+  --coral:#d34b5d;--coral-soft:#fff0f1;
+  --violet:#7664bd;--violet-soft:#f1efff;
+}
+body{background:radial-gradient(ellipse at 8% 0%,#e1f3ed 0,transparent 30%),radial-gradient(ellipse at 95% 12%,#e8f0ff 0,transparent 27%),#f5f8fa}
+.quick-nav{border-color:#dce9e8;background:rgba(255,255,255,.9)}
+.quick-nav a{transition:background .18s,color .18s}
+.quick-nav a:nth-child(1){background:var(--teal-soft);color:var(--teal)}
+.quick-nav a:nth-child(2){background:var(--blue-soft);color:#2d66ad}
+.quick-nav a:nth-child(3){background:var(--amber-soft);color:#94620e}
+.quick-nav a:nth-child(4){background:var(--coral-soft);color:#b93649}
+.quick-nav a:nth-child(5){background:var(--violet-soft);color:#6652ad}
+.grid .stat{border-top:4px solid var(--teal);background:linear-gradient(145deg,#fff 0%,#f4fbf8 100%)}
+.grid .stat:nth-child(2){border-top-color:var(--blue);background:linear-gradient(145deg,#fff 0%,#f4f8ff 100%)}
+.grid .stat:nth-child(3){border-top-color:var(--amber);background:linear-gradient(145deg,#fff 0%,#fffbf1 100%)}
+.grid .stat:nth-child(1):after{background:#d9f2e9}
+.grid .stat:nth-child(2):after{background:#dceaff}
+.grid .stat:nth-child(3):after{background:#ffedc7}
+.section.card{border:1px solid #e0e9eb;border-top:4px solid var(--teal);box-shadow:0 10px 28px rgba(21,56,67,.055);background:#fff}
+#earthquake{border-top-color:var(--violet)}
+#weather{border-top-color:var(--blue)}
+#map-section{border-top-color:var(--teal)}
+#emergency{border-top-color:var(--coral)}
+#assistant{border-top-color:#5273bd}
+#guide{border-top-color:var(--amber)}
+#earthquake .head h2{color:#6652ad}
+#weather .head h2{color:#2d66ad}
+#map-section .head h2{color:#087365}
+#emergency .head h2{color:#b93649}
+#assistant .head h2{color:#4565ad}
+#guide .head h2{color:#94620e}
+#weather .mini{background:linear-gradient(145deg,#fff,#f1f6ff);border-color:#dce8fb}
+#earthquake .body{background:linear-gradient(180deg,#fff,#faf9ff)}
+#map-section .body{background:linear-gradient(180deg,#fff,#f7fbfa)}
+#emergency .body{background:linear-gradient(180deg,#fff,#fff9f9)}
+#assistant .chat{border-color:#e1e8f5;background:#fbfcff}
+#assistant .chatlog{background:linear-gradient(145deg,#f3f6ff,#fbfcff)}
+#assistant .quick-prompts button{background:#edf1ff;color:#465fa6;border:1px solid #dfe6ff}
+#assistant .me{background:#e8edff;color:#263d78}
+#assistant .ai{background:#eef3f5}
+#guide .guide-grid details{background:#fffaf0;border-color:#f0e4c9}
+#guide .guide-grid summary{color:#785716}
+#guide .guide-note{background:#fff6e6;border-color:#f1dfb7;color:#76551d}
+.hero{background:linear-gradient(112deg,#103c48 0%,#087f73 58%,#159b89 100%)}
+.hero-actions button:first-child{background:#fff;color:#086b60}
+.hero-actions button:not(:first-child){background:#e8f5f2;color:#075f58;border-color:#d1ebe4}
+.location{background:var(--teal-soft);color:#086b60}
+.sos{background:linear-gradient(100deg,#bd3048,#e45161);box-shadow:0 12px 24px #c6284525}
+.sos:hover{background:linear-gradient(100deg,#a9273d,#d94355)}
+#emergency .danger-note{background:var(--coral-soft);border-color:#f4cbd0}
+.admin{color:#42636d}
+@media(max-width:700px){
+ .section.card{border-radius:18px}
+ .quick-nav{gap:5px}
+ .quick-nav a{font-size:11px}
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="logo" aria-label="Rakshak">R</div><div><b>Rakshak</b><small>Personal disaster safety assistant</small></div></div><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button id="installBtn" type="button" hidden style="background:#087f73;color:#fff;border-radius:999px;padding:9px 12px;font-size:13px;font-weight:800">＋ Install app</button><button id="locBtn" class="location">📍 Use my location</button></div></header>
 <nav class="quick-nav" aria-label="Quick navigation"><a href="#overview">⌂ Overview</a><a href="#earthquake">〰 Earthquake</a><a href="#weather">☁ Weather</a><a href="#map-section">⌖ Map</a><a href="#emergency">✚ Emergency</a><a href="#assistant">✦ AI Assistant</a><a href="#guide">ⓘ Safety guide</a></nav>
