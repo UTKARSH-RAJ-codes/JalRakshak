@@ -2,23 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JalRakshak | Earthquake Watch Demo</title>
+<title>JalRakshak | Earthquake Watch</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#142536;font:16px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:#087f73}.back{color:#087f73;text-decoration:none;font-weight:700}.hero{margin-top:22px;padding:24px;border-radius:20px;background:linear-gradient(135deg,#102f43,#087f73);color:white}.hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#d9f2ee}.pill{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:99px;background:#fff2ce;color:#795400;font-size:12px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.card{background:white;border:1px solid #dce6ec;border-radius:16px;padding:17px}.label{font-size:12px;color:#60758b;text-transform:uppercase;letter-spacing:.05em}.value{font-size:25px;font-weight:850;margin-top:7px}.alert{display:none;padding:18px;border:2px solid #d92d45;background:#fff0f1;border-radius:16px;margin:14px 0}.alert.show{display:block}.alert h2{color:#b42336;margin:0 0 8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer;background:#087f73;color:white}.secondary{background:#e5f2f0;color:#086e64}.steps{line-height:1.65}.foot{font-size:12px;color:#60758b;margin-top:18px}.feed-list{display:grid;gap:10px;margin-top:14px}.event{padding:13px;border:1px solid #dce6ec;border-radius:12px;background:#f8fafb}.event-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.mag{font-size:19px;font-weight:850;color:#a33}.event small{display:block;color:#60758b;margin-top:5px}.feed-status{font-size:13px;color:#60758b}@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero h1{font-size:23px}}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fa;color:#142536;font:16px system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:850px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;color:#087f73}.back{color:#087f73;text-decoration:none;font-weight:700}.hero{margin-top:22px;padding:24px;border-radius:20px;background:linear-gradient(135deg,#102f43,#087f73);color:white}.hero h1{margin:0 0 8px;font-size:28px}.hero p{margin:0;color:#d9f2ee}.pill{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:99px;background:#fff2ce;color:#795400;font-size:12px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.card{background:white;border:1px solid #dce6ec;border-radius:16px;padding:17px}.label{font-size:12px;color:#60758b;text-transform:uppercase;letter-spacing:.05em}.value{font-size:25px;font-weight:850;margin-top:7px}.alert{display:none;padding:18px;border:2px solid #d92d45;background:#fff0f1;border-radius:16px;margin:14px 0}.alert.show{display:block}.alert h2{color:#b42336;margin:0 0 8px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:800;cursor:pointer;background:#087f73;color:white}.secondary{background:#e5f2f0;color:#086e64}.steps{line-height:1.65}.foot{font-size:12px;color:#60758b;margin-top:18px}.feed-list{display:grid;gap:10px;margin-top:14px}.event{padding:13px;border:1px solid #dce6ec;border-radius:12px;background:#f8fafb}.event-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.mag{font-size:19px;font-weight:850;color:#a33}.event small{display:block;color:#60758b;margin-top:5px}.feed-status{font-size:13px;color:#60758b}.status-box{padding:13px;border-radius:12px;background:#eef7f5;margin-top:12px;font-size:14px}.alert-event{border:1px solid #f0c4c8;background:#fff4f4;border-radius:12px;padding:13px;margin-top:10px}.alert-event b{color:#a32132}@media(max-width:600px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.hero h1{font-size:23px}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand">🌍 JalRakshak · Earthquake Watch</div><a class="back" href="/">← Main app</a></header>
-<section class="hero"><h1>Earthquake detection & warning</h1><p>Monitor seismic event information and understand the protective actions to take.</p><span class="pill">JUDGE DEMO · SIMULATED EVENT</span></section>
-<section class="grid"><div class="card"><div class="label">Magnitude</div><div class="value" id="mag">No event</div></div><div class="card"><div class="label">Epicentre</div><div class="value" id="place" style="font-size:19px">Monitoring demo</div></div><div class="card"><div class="label">Depth</div><div class="value" id="depth">—</div></div></section>
-<section class="alert" id="alert" role="alert"><h2>⚠️ EARTHQUAKE ALERT · DEMO</h2><p id="alertText">A simulated earthquake event has been triggered.</p><b>This is a demonstration, not a verified live warning.</b></section>
-<section class="card" style="margin-top:14px"><div class="event-top"><h2 style="margin:0">Live earthquake reports</h2><button class="secondary" id="refreshFeed">↻ Refresh</button></div><p class="feed-status" id="feedStatus">Connecting to USGS earthquake feed…</p><div id="feedList" class="feed-list"></div><p class="foot">Source: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson" target="_blank" rel="noopener">USGS past-day GeoJSON feed</a>. Events are reported observations, not predictions or early warnings.</p></section>\n<section class="card"><h2 style="margin-top:0">Seismic event simulator</h2><p>Trigger a sample event to demonstrate how JalRakshak could present earthquake information and safety guidance. No emergency calls or notifications are sent.</p><div class="actions"><button id="trigger">▶ Trigger earthquake demo</button><button class="secondary" id="reset">Reset demo</button></div></section>
+<section class="hero"><h1>Earthquake detection & warning</h1><p>Monitor seismic event information and understand the protective actions to take.</p><span class="pill">LIVE REPORT MONITORING · NOT AN EARLY-WARNING SERVICE</span></section>
+<section class="card" style="margin-top:14px"><h2 style="margin-top:0">Your earthquake alerts</h2><p>JalRakshak checks recent USGS reports against the last location you shared in the main app. Keep this page open for periodic checks.</p><div class="actions"><button id="enableNotifications">Enable browser notifications</button><button class="secondary" id="checkAlerts">Check now</button></div><div class="status-box" id="alertStatus" role="status">Waiting for your saved location…</div><div id="personalAlerts"></div><p class="foot">Browser alerts work while this page is open. Background alerts when the app is closed require a separate push-notification and scheduled-server setup.</p></section>
+<section class="grid"><div class="card"><div class="label">Magnitude</div><div class="value" id="mag">No event</div></div><div class="card"><div class="label">Epicentre</div><div class="value" id="place" style="font-size:19px">No new alert</div></div><div class="card"><div class="label">Depth</div><div class="value" id="depth">—</div></div></section>
+<section class="alert" id="alert" role="alert"><h2>⚠️ EARTHQUAKE REPORT ALERT</h2><p id="alertText">A nearby earthquake report matched your alert settings.</p><b>This is an observed report, not a prediction or guaranteed early warning.</b></section>
+<section class="card" style="margin-top:14px"><div class="event-top"><h2 style="margin:0">Live earthquake reports</h2><button class="secondary" id="refreshFeed">↻ Refresh</button></div><p class="feed-status" id="feedStatus">Connecting to USGS earthquake feed…</p><div id="feedList" class="feed-list"></div><p class="foot">Source: <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson" target="_blank" rel="noopener">USGS past-day GeoJSON feed</a>. Events are reported observations, not predictions or early warnings.</p></section>\n<section class="card"><h2 style="margin-top:0">Practice safety guidance</h2><p>Use this section to review the steps to take if you feel shaking. The practice button only changes this page and does not send alerts.</p><div class="actions"><button id="trigger">▶ Show sample alert</button><button class="secondary" id="reset">Reset sample</button></div></section>
 <section class="card" style="margin-top:14px"><h2 style="margin-top:0">If shaking starts: Drop, Cover, Hold On</h2><ol class="steps"><li><b>Drop</b> to your hands and knees.</li><li><b>Cover</b> your head and neck under sturdy furniture if possible.</li><li><b>Hold On</b> until the shaking stops.</li><li>Stay away from windows. Do not use lifts.</li><li>When safe, expect aftershocks and check for injuries or hazards.</li><li>If you are outdoors, move to an open area away from buildings, trees and power lines.</li></ol></section>
-<p class="foot">Prototype limitation: this page uses a simulated sample event. It is not connected to a seismic sensor or live earthquake feed and cannot predict earthquakes or provide guaranteed early warning. In India, call 112 for immediate emergency assistance.</p>
+<p class="foot">Important limitation: JalRakshak reads reported earthquakes from the USGS feed. Reports can arrive after shaking begins. This service cannot predict earthquakes, detect seismic waves locally, estimate building damage, or provide guaranteed early warning. In India, call 112 for immediate emergency assistance.</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
 const USGS_FEED = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
+
+const sessionId = localStorage.jr_session || '';
+let notificationPermission = ('Notification' in window) ? Notification.permission : 'unsupported';
+let alertCheckBusy = false;
+
+function showPersonalAlert(item) {
+  const box = document.createElement('article');
+  box.className = 'alert-event';
+  const heading = document.createElement('b');
+  heading.textContent = 'Nearby earthquake report · M ' + item.magnitude;
+  box.appendChild(heading);
+  const detail = document.createElement('p');
+  detail.textContent = item.place + ' · approximately ' + Math.round(item.distance_km) + ' km from your saved location';
+  box.appendChild(detail);
+  const time = document.createElement('small');
+  time.textContent = 'Event time: ' + new Date(item.event_time).toLocaleString();
+  box.appendChild(time);
+  if (item.event_url) {
+    const link = document.createElement('a');
+    link.href = item.event_url;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'View USGS report';
+    box.appendChild(document.createElement('br'));
+    box.appendChild(link);
+  }
+  $('personalAlerts').prepend(box);
+  $('mag').textContent = item.magnitude;
+  $('place').textContent = item.place;
+  $('depth').textContent = 'See USGS report';
+  $('alertText').textContent = 'USGS reported a magnitude ' + item.magnitude + ' earthquake at ' + item.place + ', approximately ' + Math.round(item.distance_km) + ' km from your saved location.';
+  $('alert').classList.add('show');
+  if (notificationPermission === 'granted') {
+    const title = 'JalRakshak: nearby earthquake report';
+    const body = 'M ' + item.magnitude + ' · ' + item.place + ' · about ' + Math.round(item.distance_km) + ' km away. Follow official safety instructions.';
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.ready.then(reg => reg.showNotification(title, { body, tag: 'jr-earthquake-' + item.event_id })).catch(() => {});
+    } else {
+      new Notification(title, { body });
+    }
+  }
+}
+
+async function checkPersonalAlerts() {
+  if (alertCheckBusy) return;
+  if (!sessionId) {
+    $('alertStatus').textContent = 'No app session found. Return to the main app, share your location, then open Earthquake Watch again.';
+    return;
+  }
+  alertCheckBusy = true;
+  $('alertStatus').textContent = 'Checking recent earthquake reports against your saved location…';
+  try {
+    const response = await fetch('/api/user/earthquake-alerts?session_id=' + encodeURIComponent(sessionId), { cache: 'no-store' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.detail || 'Alert check failed');
+    if (result.location_required) {
+      $('alertStatus').textContent = 'Location needed: go to the main app, tap “Use my location” and allow location sharing. Then return here.';
+      return;
+    }
+    const checked = result.checked_at ? new Date(result.checked_at).toLocaleTimeString() : 'just now';
+    $('alertStatus').textContent = 'Last checked: ' + checked + '. ' + (result.qualifying_alerts?.length || 0) + ' new qualifying nearby report(s).';
+    (result.qualifying_alerts || []).forEach(showPersonalAlert);
+  } catch (error) {
+    $('alertStatus').textContent = 'Could not check reports: ' + error.message + '. Try again shortly.';
+  } finally {
+    alertCheckBusy = false;
+  }
+}
+
+$('enableNotifications').onclick = async () => {
+  if (!('Notification' in window)) {
+    $('alertStatus').textContent = 'This browser does not support notifications. Keep the page open and check the in-page alerts.';
+    return;
+  }
+  notificationPermission = await Notification.requestPermission();
+  $('alertStatus').textContent = notificationPermission === 'granted'
+    ? 'Browser notifications enabled on this device.'
+    : 'Browser notifications were not enabled. In-page alerts will still appear while this page is open.';
+};
+$('checkAlerts').onclick = checkPersonalAlerts;
+checkPersonalAlerts();
+setInterval(checkPersonalAlerts, 90000);
 
 function addText(parent, tag, text, className) {
   const el = document.createElement(tag);
