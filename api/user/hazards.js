@@ -15,8 +15,15 @@ async function getJson(url, label) {
   return response.json();
 }
 function pointOf(feature) {
-  const coords = feature?.geometry?.coordinates;
-  if (Array.isArray(coords) && coords.length >= 2) return { lon: Number(coords[0]), lat: Number(coords[1]) };
+  const geometry = feature?.geometry;
+  const coords = geometry?.coordinates;
+  if (geometry?.type === 'Point' && Array.isArray(coords) && coords.length >= 2) return { lon: Number(coords[0]), lat: Number(coords[1]) };
+  // GDACS commonly publishes event polygons. Use a simple ring centroid for proximity screening.
+  const ring = geometry?.type === 'Polygon' ? coords?.[0] : geometry?.type === 'MultiPolygon' ? coords?.[0]?.[0] : null;
+  if (Array.isArray(ring) && ring.length) {
+    const valid = ring.filter(pair => Array.isArray(pair) && Number.isFinite(Number(pair[0])) && Number.isFinite(Number(pair[1])));
+    if (valid.length) return { lon: valid.reduce((sum, pair) => sum + Number(pair[0]), 0) / valid.length, lat: valid.reduce((sum, pair) => sum + Number(pair[1]), 0) / valid.length };
+  }
   const p = feature?.properties || {};
   const lat = Number(p.latitude ?? p.lat), lon = Number(p.longitude ?? p.lon);
   return Number.isFinite(lat) && Number.isFinite(lon) ? { lat, lon } : null;
@@ -33,7 +40,7 @@ export default async function handler(req, res) {
     (() => {
       const url = new URL(GDACS);
       const from = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10);
-      url.search = new URLSearchParams({ eventlist: 'EQ;TC;FL;WF', fromdate: from, todate: new Date().toISOString().slice(0, 10), alertlevel: 'red;orange;green' }).toString();
+      url.search = new URLSearchParams({ eventlist: 'EQ;TC;FL;WF;VO', fromdate: from, todate: new Date().toISOString().slice(0, 10), alertlevel: 'red;orange;green' }).toString();
       return getJson(url, 'GDACS');
     })()
   ]);
