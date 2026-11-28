@@ -1,0 +1,65 @@
+name: Rakshak Android build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'admin.html'
+      - 'earthquake.html'
+      - 'offline.html'
+      - 'manifest.webmanifest'
+      - 'icons/**'
+      - 'capacitor.config.json'
+      - 'scripts/prepare-mobile.mjs'
+      - 'package.json'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Rakshak
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Prepare bundled app
+        run: npm run mobile:prepare
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build APK and Android App Bundle
+        working-directory: android
+        run: ./gradlew assembleDebug bundleRelease
+
+      - name: Upload Android builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: rakshak-android-builds
+          path: |
+            android/app/build/outputs/apk/debug/app-debug.apk
+            android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
