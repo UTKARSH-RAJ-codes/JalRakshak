@@ -1,5 +1,5 @@
 import { db } from '../../lib/db.js';
-import { cleanText, getStaticContacts, methodNotAllowed, readBody, send, validCoordinates, validSessionId } from '../../lib/http.js';
+import { handleOptions, cleanText, getStaticContacts, methodNotAllowed, readBody, send, validCoordinates, validSessionId } from '../../lib/http.js';
 
 function suggestPriority(message) {
   const text = String(message || '').toLowerCase();
@@ -51,6 +51,7 @@ async function sendResponderWebhook(incident, mapUrl) {
 }
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
   const body = readBody(req);
   const session_id = validSessionId(body.session_id);
