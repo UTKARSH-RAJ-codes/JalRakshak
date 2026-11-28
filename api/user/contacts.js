@@ -1,7 +1,8 @@
 import { db } from '../../lib/db.js';
-import { cleanText, getStaticContacts, methodNotAllowed, readBody, send, validSessionId } from '../../lib/http.js';
+import { handleOptions, cleanText, getStaticContacts, methodNotAllowed, readBody, send, validSessionId } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method === 'GET') {
     const session_id = validSessionId(req.query.session_id);
     if (!session_id) return send(res, 400, { detail: 'session_id is required.' });
