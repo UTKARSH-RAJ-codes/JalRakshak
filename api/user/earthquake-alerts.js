@@ -1,5 +1,5 @@
 import { db } from '../../lib/db.js';
-import { methodNotAllowed, send, validSessionId } from '../../lib/http.js';
+import { handleOptions, methodNotAllowed, send, validSessionId } from '../../lib/http.js';
 
 const FEED_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
 
@@ -81,6 +81,7 @@ async function emailContacts(contacts, event, distance) {
 }
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
   const session_id = validSessionId(req.query.session_id);
   if (!session_id) return send(res, 400, { detail: 'A valid session_id is required.' });
