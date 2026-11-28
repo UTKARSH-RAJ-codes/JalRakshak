@@ -43,7 +43,7 @@
   <div id="incidents" class="muted">Enter your admin token and refresh.</div>
 </section></main>
 <script>
-const $=id=>document.getElementById(id);let token='';let allIncidents=[];
+const $=id=>document.getElementById(id);const API_BASE=(location.hostname==='localhost'||location.protocol==='capacitor:')?'https://jalrakshak-swart.vercel.app':'';const apiUrl=path=>API_BASE+path;let token='';let allIncidents=[];
 $('save').onclick=()=>{token=$('token').value.trim();$('status').textContent=token?'Token loaded for this tab.':'Enter a token.';};
 $('toggleToken').onclick=()=>{const field=$('token');const reveal=field.type==='password';field.type=reveal?'text':'password';$('toggleToken').textContent=reveal?'🙈':'👁';$('toggleToken').setAttribute('aria-label',reveal?'Hide token':'Show token');$('toggleToken').setAttribute('aria-pressed',String(reveal));$('toggleToken').title=reveal?'Hide token':'Show token';};
 $('refresh').onclick=load;
@@ -57,7 +57,7 @@ $('testEmail').onclick = async () => {
   }
   $('emailResult').textContent = 'Sending test email...';
   try {
-    const r = await fetch('/api/admin/email-test', { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
+    const r = await fetch(apiUrl('/api/admin/email-test'), { method: 'POST', headers: { Authorization: 'Bearer ' + token } });
     const d = await r.json();
     if (!r.ok) throw Error(d.detail || 'Email test failed.');
     $('emailResult').textContent = d.message || 'Test email accepted by Resend.';
@@ -73,7 +73,7 @@ $('safeZoneForm').addEventListener('submit',saveSafeZone);
 async function safeZoneRequest(method='GET',body){
  const options={method,headers:{Authorization:'Bearer '+token}};
  if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
- const response=await fetch('/api/admin/incidents?resource=safe-zones',options);
+ const response=await fetch(apiUrl('/api/admin/incidents?resource=safe-zones'),options);
  const data=await response.json();if(!response.ok)throw Error(data.detail||'Safe-zone request failed');return data;
 }
 async function loadSafeZones(){
@@ -110,7 +110,7 @@ async function load(){
   if(!token){$('status').textContent='Enter ADMIN_API_TOKEN first.';return;}
   $('status').textContent='Loading…';
   try{
-    const r=await fetch('/api/admin/incidents',{headers:{Authorization:'Bearer '+token}});
+    const r=await fetch(apiUrl('/api/admin/incidents'),{headers:{Authorization:'Bearer '+token}});
     const d=await r.json();
     if(!r.ok)throw Error(d.detail||'Request failed');
     allIncidents=Array.isArray(d.incidents)?d.incidents:[];
@@ -138,7 +138,7 @@ async function updateIncident(id){
   const status=$('status-'+id).value;
   const message=update_message||('Incident triage updated: priority '+priority+', status '+status+'.');
   try{
-    const r=await fetch('/api/admin/updates',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({incident_id:id,update_message:message,status,priority})});
+    const r=await fetch(apiUrl('/api/admin/updates'),{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({incident_id:id,update_message:message,status,priority})});
     const d=await r.json();
     if(!r.ok)throw Error(d.detail||'Update failed');
     $('result-'+id).textContent='Update saved.';
