@@ -1,4 +1,4 @@
-import { cleanText, methodNotAllowed, readBody, send, validCoordinates } from '../lib/http.js';
+import { handleOptions, cleanText, methodNotAllowed, readBody, send, validCoordinates } from '../lib/http.js';
 import { fetchWeather, assessRisk } from '../lib/weather.js';
 
 const SAFETY_INSTRUCTIONS = `You are JalRakshak, a disaster-preparedness and immediate-safety assistant for people in India.
@@ -35,6 +35,7 @@ function validHistory(value) {
 }
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   // Health endpoint is routed here to keep the Hobby deployment within its function limit.
   if (req.query?.route === 'health') {
     if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
