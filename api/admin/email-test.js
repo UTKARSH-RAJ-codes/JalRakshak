@@ -1,7 +1,8 @@
 
-import { methodNotAllowed, send, requireAdmin } from '../../lib/http.js';
+import { handleOptions, methodNotAllowed, send, requireAdmin } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'POST') {
     return methodNotAllowed(res, ['POST']);
   }
