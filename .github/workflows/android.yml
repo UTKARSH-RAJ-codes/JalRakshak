@@ -14,6 +14,8 @@ on:
       - 'capacitor.config.json'
       - 'scripts/prepare-mobile.mjs'
       - 'scripts/add-android-location-permissions.mjs'
+      - 'api/**'
+      - 'lib/**'
       - 'package.json'
       - '.github/workflows/android.yml'
 
@@ -40,6 +42,9 @@ jobs:
 
       - name: Install dependencies
         run: npm install
+
+      - name: Check backend JavaScript syntax
+        run: npm run check
 
       - name: Prepare bundled app
         run: npm run mobile:prepare
