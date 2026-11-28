@@ -1,7 +1,8 @@
 import { db } from '../../lib/db.js';
-import { methodNotAllowed, send, validSessionId } from '../../lib/http.js';
+import { handleOptions, methodNotAllowed, send, validSessionId } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
   const session_id = validSessionId(req.query.session_id);
   if (!session_id) return send(res, 400, { detail: 'A valid session_id is required.' });
