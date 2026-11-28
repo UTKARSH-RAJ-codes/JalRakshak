@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "check": "node --check api/health.js && node --check api/user/location.js && node --check api/user/weather.js && node --check api/user/risk.js && node --check api/user/contacts.js && node --check api/user/sos.js && node --check api/chat.js && node --check api/admin/incidents.js && node --check api/admin/updates.js",
+    "check": "node --check api/user/location.js && node --check api/user/weather.js && node --check api/user/risk.js && node --check api/user/contacts.js && node --check api/user/sos.js && node --check api/chat.js && node --check api/admin/incidents.js && node --check api/admin/updates.js",
     "mobile:prepare": "node scripts/prepare-mobile.mjs",
     "mobile:android": "npm run mobile:prepare && cap add android && cap sync android"
   },
