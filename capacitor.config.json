@@ -1,0 +1,10 @@
+{
+  "appId": "com.rakshak.safety",
+  "appName": "Rakshak",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#f4f8fb"
+  }
+}
