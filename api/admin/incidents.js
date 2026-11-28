@@ -1,7 +1,8 @@
 import { db } from '../../lib/db.js';
-import { methodNotAllowed, send, requireAdmin } from '../../lib/http.js';
+import { handleOptions, methodNotAllowed, send, requireAdmin } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'GET') return methodNotAllowed(res, ['GET']);
   if (!requireAdmin(req, res)) return;
   try {
