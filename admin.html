@@ -9,6 +9,22 @@
   <button id="testEmail">Send test email</button>
   <p id="emailResult" class="small">Email test has not been run.</p>
 </section>
+<section class="card" id="safeZoneAdmin">
+  <h3>🛟 Verified safe-zone directory</h3>
+  <p>Register official evacuation centres and temporary shelters. Only mark a location verified when an authorised source confirms it is open and currently usable.</p>
+  <div class="row"><button id="loadSafeZones" type="button">Load safe zones</button><span id="safeZoneAdminStatus" class="small muted">Admin token required.</span></div>
+  <form id="safeZoneForm" style="margin-top:14px">
+    <input id="szId" type="hidden">
+    <div class="row"><input id="szName" required maxlength="160" placeholder="Centre / shelter name"><input id="szCategory" maxlength="100" placeholder="Type (evacuation centre, relief camp...)"></div>
+    <div class="row"><input id="szAddress" maxlength="300" placeholder="Full address"><input id="szCapacity" type="number" min="0" step="1" placeholder="Capacity (optional)"></div>
+    <div class="row"><input id="szLat" type="number" min="-90" max="90" step="any" required placeholder="Latitude"><input id="szLon" type="number" min="-180" max="180" step="any" required placeholder="Longitude"></div>
+    <div class="row"><select id="szStatus"><option value="unknown">Status unknown</option><option value="open">Open</option><option value="closed">Closed</option></select><select id="szVerified"><option value="false">Not verified (hidden from users)</option><option value="true">Verified by authorised source</option></select></div>
+    <div class="row"><input id="szSource" maxlength="160" placeholder="Authoritative source name"><input id="szSourceUrl" type="url" placeholder="HTTPS source URL"></div>
+    <div class="row"><label class="small">Verified at <input id="szVerifiedAt" type="datetime-local"></label><label class="small">Valid until <input id="szValidUntil" type="datetime-local"></label></div>
+    <div class="row"><button type="submit">Save safe zone</button><button id="resetSafeZone" type="button">Clear form</button></div>
+  </form>
+  <div id="safeZoneAdminList" class="small muted" style="margin-top:12px">No safe zones loaded.</div>
+</section>
 <section class="card"><h3>Recent SOS incidents</h3>
   <div class="row filters">
     <input id="searchIncidents" type="search" placeholder="Search code, message or location" aria-label="Search incidents">
@@ -50,6 +66,45 @@ $('testEmail').onclick = async () => {
     $('emailResult').className = 'small error';
   }
 };
+$('loadSafeZones').onclick=loadSafeZones;
+$('resetSafeZone').onclick=()=>{ $('safeZoneForm').reset(); $('szId').value=''; };
+$('safeZoneForm').addEventListener('submit',saveSafeZone);
+async function safeZoneRequest(method='GET',body){
+ const options={method,headers:{Authorization:'Bearer '+token}};
+ if(body){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
+ const response=await fetch('/api/admin/incidents?resource=safe-zones',options);
+ const data=await response.json();if(!response.ok)throw Error(data.detail||'Safe-zone request failed');return data;
+}
+async function loadSafeZones(){
+ if(!token){$('safeZoneAdminStatus').textContent='Load your admin token first.';return;}
+ $('safeZoneAdminStatus').textContent='Loading directory…';
+ try{const data=await safeZoneRequest();renderSafeZoneAdmin(data.safe_zones||[]);$('safeZoneAdminStatus').textContent='Loaded '+(data.safe_zones||[]).length+' records.';}
+ catch(e){$('safeZoneAdminStatus').textContent=e.message;$('safeZoneAdminStatus').className='small error';}
+}
+function renderSafeZoneAdmin(zones){
+ const root=$('safeZoneAdminList');
+ if(!zones.length){root.textContent='No safe-zone records yet.';return;}
+ root.innerHTML=zones.map(z=>'<article class="incident"><b>'+esc(z.name)+'</b> <span class="tag '+(z.verified&&z.status==='open'?'resolved':'')+'">'+esc(z.status)+' · '+(z.verified?'verified':'unverified')+'</span><p>'+esc(z.category)+' · '+esc(z.latitude)+', '+esc(z.longitude)+'</p><p class="hint">'+esc(z.source_name||'No source recorded')+' · valid until '+esc(z.valid_until||'not set')+'</p><button type="button" onclick="editSafeZone(\''+esc(z.id)+'\')">Edit record</button></article>').join('');
+ window.rakshakSafeZones=zones;
+}
+window.editSafeZone=function(id){
+ const z=(window.rakshakSafeZones||[]).find(x=>x.id===id);if(!z)return;
+ $('szId').value=z.id;$('szName').value=z.name;$('szCategory').value=z.category||'';
+ $('szAddress').value=z.address||'';$('szCapacity').value=z.capacity??'';
+ $('szLat').value=z.latitude;$('szLon').value=z.longitude;$('szStatus').value=z.status;
+ $('szVerified').value=String(!!z.verified);$('szSource').value=z.source_name||'';
+ $('szSourceUrl').value=z.source_url||'';
+ $('szVerifiedAt').value=z.verified_at?new Date(z.verified_at).toISOString().slice(0,16):'';
+ $('szValidUntil').value=z.valid_until?new Date(z.valid_until).toISOString().slice(0,16):'';
+ $('safeZoneAdminStatus').textContent='Editing '+z.name+'.';
+};
+async function saveSafeZone(event){
+ event.preventDefault();if(!token){$('safeZoneAdminStatus').textContent='Load your admin token first.';return;}
+ const body={id:$('szId').value||undefined,name:$('szName').value,category:$('szCategory').value,address:$('szAddress').value,capacity:$('szCapacity').value,latitude:$('szLat').value,longitude:$('szLon').value,status:$('szStatus').value,verified:$('szVerified').value==='true',source_name:$('szSource').value,source_url:$('szSourceUrl').value,verified_at:$('szVerifiedAt').value?new Date($('szVerifiedAt').value).toISOString():null,valid_until:$('szValidUntil').value?new Date($('szValidUntil').value).toISOString():null};
+ $('safeZoneAdminStatus').textContent='Saving…';
+ try{await safeZoneRequest(body.id?'PATCH':'POST',body);$('safeZoneAdminStatus').textContent='Safe-zone record saved.';$('safeZoneAdminStatus').className='small success';$('safeZoneForm').reset();$('szId').value='';await loadSafeZones();}
+ catch(e){$('safeZoneAdminStatus').textContent=e.message;$('safeZoneAdminStatus').className='small error';}
+}
 async function load(){
   if(!token){$('status').textContent='Enter ADMIN_API_TOKEN first.';return;}
   $('status').textContent='Loading…';
