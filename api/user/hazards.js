@@ -36,7 +36,28 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ detail: 'Use GET.' });
   const lat = Number(req.query.lat), lon = Number(req.query.lon);
   if (!validCoordinates(lat, lon)) return send(res, 400, { detail: 'Valid latitude and longitude are required.' });
-  const radius = Math.min(500, Math.max(25, Number(req.query.radius_km) || 300));
+  const radius = Math.min(500, Math.max(5, Number(req.query.radius_km) || 100));
+  if (req.query.mode === 'safe-zones') {
+    try {
+      const now = new Date();
+      const freshSince = new Date(now.getTime() - 7 * 86400000).toISOString();
+      const { data, error } = await db().from('safe_zones')
+        .select('id,name,category,address,latitude,longitude,capacity,source_name,source_url,verified_at,valid_until')
+        .eq('verified', true).eq('status', 'open')
+        .gt('verified_at', freshSince).gt('valid_until', now.toISOString())
+        .limit(200);
+      if (error) throw error;
+      const safe_zones = (data || []).map(zone => ({ ...zone, distance_km: Math.round(distanceKm(lat, lon, Number(zone.latitude), Number(zone.longitude)) * 10) / 10 }))
+        .filter(zone => Number.isFinite(zone.latitude) && Number.isFinite(zone.longitude) && zone.distance_km <= radius)
+        .sort((a, b) => a.distance_km - b.distance_km);
+      return send(res, 200, { checked_at: now.toISOString(), radius_km: radius, safe_zones,
+        message: safe_zones.length ? safe_zones.length + ' recently verified open safe-zone listing(s) found.' : 'No safe zones passed the verification, open-status and freshness checks in this radius.',
+        safety: 'Listings require an authorised source, verification within 7 days, and a future validity time. This directory does not confirm real-time road safety or replace official evacuation instructions.' });
+    } catch (error) {
+      console.error('safe-zone lookup failed:', error.message);
+      return send(res, 503, { detail: 'Verified safe-zone directory is not configured or temporarily unavailable. Apply safe-zones-migration.sql and add authority-verified records.' });
+    }
+  }
   const [quakeResult, gdacsResult] = await Promise.allSettled([
     getJson(USGS, 'USGS earthquake feed'),
     (() => {
