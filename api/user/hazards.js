@@ -1,4 +1,4 @@
-import { send, validCoordinates, validSessionId } from '../../lib/http.js';
+import { handleOptions, send, validCoordinates, validSessionId } from '../../lib/http.js';
 import { db } from '../../lib/db.js';
 
 const USGS = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson';
@@ -32,6 +32,7 @@ function pointOf(feature) {
 function riskLevel(score) { return score >= 7 ? 'SEVERE' : score >= 5 ? 'HIGH' : score >= 2 ? 'MODERATE' : 'LOW'; }
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'GET') return res.status(405).json({ detail: 'Use GET.' });
   const lat = Number(req.query.lat), lon = Number(req.query.lon);
   if (!validCoordinates(lat, lon)) return send(res, 400, { detail: 'Valid latitude and longitude are required.' });
