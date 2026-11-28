@@ -20,7 +20,7 @@ jobs:
           test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD secret" && exit 1)
           test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS secret" && exit 1)
 
-      - name: Generate permanent Android signing key
+      - name: Generate and encrypt permanent Android signing key
         run: |
           set +x
           keytool -genkeypair -v \
@@ -31,11 +31,16 @@ jobs:
             -storepass:env ANDROID_KEYSTORE_PASSWORD \
             -keypass:env ANDROID_KEY_PASSWORD \
             -dname "CN=Rakshak, OU=Mobile, O=Rakshak, L=Dehradun, ST=Uttarakhand, C=IN"
+          openssl enc -aes-256-cbc -pbkdf2 -salt \
+            -in "$RUNNER_TEMP/rakshak-release.jks" \
+            -out "$RUNNER_TEMP/rakshak-release.jks.enc" \
+            -pass env:ANDROID_KEYSTORE_PASSWORD
+          rm -f "$RUNNER_TEMP/rakshak-release.jks"
 
-      - name: Upload signing key securely as a short-lived workflow artifact
+      - name: Upload encrypted signing key
         uses: actions/upload-artifact@v4
         with:
-          name: rakshak-signing-key
-          path: ${{ runner.temp }}/rakshak-release.jks
+          name: rakshak-signing-key-encrypted
+          path: ${{ runner.temp }}/rakshak-release.jks.enc
           if-no-files-found: error
           retention-days: 1
