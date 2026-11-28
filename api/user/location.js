@@ -1,7 +1,8 @@
 import { db } from '../../lib/db.js';
-import { methodNotAllowed, readBody, send, validCoordinates, validSessionId } from '../../lib/http.js';
+import { handleOptions, methodNotAllowed, readBody, send, validCoordinates, validSessionId } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
 
   const body = readBody(req);
