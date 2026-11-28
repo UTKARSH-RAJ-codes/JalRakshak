@@ -1,16 +1,21 @@
 {
-  "name": "rakshak-vercel-backend",
+  "name": "rakshak",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vercel dev",
-    "check": "node --check api/health.js && node --check api/user/location.js && node --check api/user/weather.js && node --check api/user/risk.js && node --check api/user/contacts.js && node --check api/user/sos.js && node --check api/chat.js && node --check api/admin/incidents.js && node --check api/admin/updates.js"
+    "check": "node --check api/health.js && node --check api/user/location.js && node --check api/user/weather.js && node --check api/user/risk.js && node --check api/user/contacts.js && node --check api/user/sos.js && node --check api/chat.js && node --check api/admin/incidents.js && node --check api/admin/updates.js",
+    "mobile:prepare": "node scripts/prepare-mobile.mjs",
+    "mobile:android": "npm run mobile:prepare && cap add android && cap sync android"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.0"
+    "@supabase/supabase-js": "^2.57.0",
+    "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
-    "vercel": "^48.0.0"
+    "vercel": "^48.0.0",
+    "@capacitor/cli": "^7.4.3",
+    "@capacitor/android": "^7.4.3"
   }
 }
