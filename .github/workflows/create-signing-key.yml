@@ -1,0 +1,41 @@
+name: Create Rakshak signing key
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  create-signing-key:
+    runs-on: ubuntu-latest
+    env:
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+    steps:
+      - name: Validate signing secrets
+        run: |
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD secret" && exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD secret" && exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS secret" && exit 1)
+
+      - name: Generate permanent Android signing key
+        run: |
+          set +x
+          keytool -genkeypair -v \
+            -keystore "$RUNNER_TEMP/rakshak-release.jks" \
+            -storetype JKS \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias "$ANDROID_KEY_ALIAS" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD \
+            -keypass:env ANDROID_KEY_PASSWORD \
+            -dname "CN=Rakshak, OU=Mobile, O=Rakshak, L=Dehradun, ST=Uttarakhand, C=IN"
+
+      - name: Upload signing key securely as a short-lived workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rakshak-signing-key
+          path: ${{ runner.temp }}/rakshak-release.jks
+          if-no-files-found: error
+          retention-days: 1
