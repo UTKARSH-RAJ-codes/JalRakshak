@@ -1,7 +1,8 @@
 import { db } from '../../lib/db.js';
-import { cleanText, methodNotAllowed, readBody, send, requireAdmin } from '../../lib/http.js';
+import { handleOptions, cleanText, methodNotAllowed, readBody, send, requireAdmin } from '../../lib/http.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'POST') return methodNotAllowed(res, ['POST']);
   if (!requireAdmin(req, res)) return;
   const body = readBody(req);
