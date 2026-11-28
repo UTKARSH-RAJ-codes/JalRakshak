@@ -1,8 +1,9 @@
 import { fetchWeather, assessRisk } from '../../lib/weather.js';
-import { send, validSessionId } from '../../lib/http.js';
+import { handleOptions, send, validSessionId } from '../../lib/http.js';
 import { db } from '../../lib/db.js';
 
 export default async function handler(req, res) {
+  if (handleOptions(req, res)) return;
   if (req.method !== 'GET') return res.status(405).json({ detail: 'Use GET.' });
   try {
     const weather = await fetchWeather(req.query.lat, req.query.lon);
